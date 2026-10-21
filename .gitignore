@@ -16,8 +16,9 @@ tsconfig.tsbuildinfo
 /.github/agents/*.md
 /.github/skills/*.md
 /.cursor/
-/.ai/
-/.agents/
-/.agent/
-/AGENTS.md
 /skills-lock.json
+AGENTS.md
+.ai/
+.codex/
+.aiignore
+.agents/

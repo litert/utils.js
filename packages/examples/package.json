@@ -8,19 +8,21 @@
     "node": ">=22.6.0"
   },
   "scripts": {
-    "setup": "node setup.mjs",
-    "typecheck": "tsc -p tsconfig.json",
-    "example:array": "node array/index.ts",
-    "example:async": "node async/index.ts",
-    "example:concurrent": "node concurrent/index.ts",
-    "example:flow-control": "node flow-control/index.ts",
-    "example:network": "node network/index.ts",
-    "example:number": "node number/index.ts",
-    "example:object": "node object/index.ts",
-    "example:string": "node string/index.ts",
-    "example:test": "node --test test/index.ts",
-    "example:ts-types": "node ts-types/index.ts",
-    "examples": "npm run example:array && npm run example:flow-control && npm run example:network && npm run example:number && npm run example:object && npm run example:string && npm run example:async && npm run example:concurrent && npm run example:test && npm run example:ts-types"
+    "build": "tsc -b tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint --config eslint.config.cjs 'src/**/*.{ts,mts}' --max-warnings 0",
+    "preexamples": "npm run build",
+    "examples": "node scripts/Run.mjs",
+    "example:array": "npm run build && node scripts/Run.mjs array",
+    "example:async": "npm run build && node scripts/Run.mjs async",
+    "example:concurrent": "npm run build && node scripts/Run.mjs concurrent",
+    "example:flow-control": "npm run build && node scripts/Run.mjs flow-control",
+    "example:network": "npm run build && node scripts/Run.mjs network",
+    "example:number": "npm run build && node scripts/Run.mjs number",
+    "example:object": "npm run build && node scripts/Run.mjs object",
+    "example:string": "npm run build && node scripts/Run.mjs string",
+    "example:test": "npm run build && node scripts/Run.mjs test",
+    "example:ts-types": "npm run build && node scripts/Run.mjs ts-types"
   },
   "dependencies": {
     "@litert/utils": "-"
