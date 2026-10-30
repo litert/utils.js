@@ -69,7 +69,7 @@ functions and `ts-types` utilities are flat exports of `LibUtils`.
 
 ## Example index
 
-There are 96 example pairs covering 173 public leaf exports across 10 subpackages.
+There are 97 example pairs covering 181 public leaf exports across 10 subpackages.
 The tables list the primary API and any additional exports demonstrated alongside
 it. A namespace such as `Units` is an access path; its public members are counted
 individually. Deprecated public aliases remain demonstrated with replacement
@@ -79,7 +79,7 @@ guidance in their source files.
 | --- | --- | --- |
 | [array](#array) | `@litert/utils-array` | 3 |
 | [async](#async) | `@litert/utils-async` | 12 |
-| [concurrent](#concurrent) | `@litert/concurrent` | 15 |
+| [concurrent](#concurrent) | `@litert/concurrent` | 16 |
 | [flow-control](#flow-control) | `@litert/utils-flow-control` | 2 |
 | [network](#network) | `@litert/utils-network` | 6 |
 | [number](#number) | `@litert/utils-number` | 2 |
@@ -125,6 +125,7 @@ Coordinate job batches, rate limits, circuit breakers, and shared resources.
 | --- | --- | --- | --- |
 | `BatchBuffer` | [.ts](src/concurrent/Class.BatchBuffer.ts) | [.mts](src/concurrent/Class.BatchBuffer.mts) | `IBatchBufferOptions` |
 | `CircuitBreaker` | [.ts](src/concurrent/Class.CircuitBreaker.ts) | [.mts](src/concurrent/Class.CircuitBreaker.mts) | `ICircuitBreakerEvents`, `ICircuitBreakerOptionsLegacy`, `ICircuitBreakerOptions` |
+| `ConcurrentRunner` | [.ts](src/concurrent/Class.ConcurrentRunner.ts) | [.mts](src/concurrent/Class.ConcurrentRunner.mts) | `IConcurrentRunnerOptions`, `IConcurrentRunOptions`, `IConcurrentRunnerTaskContext`, `IConcurrentTask`, `ConcurrentRunner.REJECT_ON_FULL`, `ConcurrentRunner.NO_WAIT_TIMEOUT`, `ConcurrentRunner.UNLIMITED_QUEUE_DEPTH`, `E_CONCURRENCY_LIMITED`, `E_INVALID_CONCURRENT_RUNNER_INPUT`, `E_INVALID_CONCURRENT_RUNNER_OPTIONS` |
 | `CountingRateLimiter` | [.ts](src/concurrent/Class.CountingRateLimiter.ts) | [.mts](src/concurrent/Class.CountingRateLimiter.mts) | `ICountingRateLimiterOptions`, `ISyncRateLimiter`, `E_RATE_LIMITED` |
 | `DebounceController` | [.ts](src/concurrent/Class.DebounceController.ts) | [.mts](src/concurrent/Class.DebounceController.mts) | `IDebouncingFunction`, `IDebounceOptions`, `IDebounceControllerEvents` |
 | `ErrorRateCircuitBreakerCounter` | [.ts](src/concurrent/Class.ErrorRateCircuitBreakerCounter.ts) | [.mts](src/concurrent/Class.ErrorRateCircuitBreakerCounter.mts) | `ICircuitBreakerCounter`, `IErrorRateCircuitBreakerCounterOptions`, `ICounter` |

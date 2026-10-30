@@ -2,6 +2,7 @@
 
 > **Package:** `@litert/concurrent`
 > **Source:** [packages/partials/concurrent/src/Errors.ts](https://github.com/litert/utils.js/blob/master/packages/partials/concurrent/src/Errors.ts) (`E_RATE_LIMITED`, `E_BREAKER_OPENED`),
+> [packages/partials/concurrent/src/Classes/ConcurrentRunner/Errors.ts](https://github.com/litert/utils.js/blob/master/packages/partials/concurrent/src/Classes/ConcurrentRunner/Errors.ts) (ConcurrentRunner errors),
 > [packages/partials/concurrent/src/Classes/MemoryMutex.ts](https://github.com/litert/utils.js/blob/master/packages/partials/concurrent/src/Classes/MemoryMutex.ts) (`E_LOCK_FAILED`)
 
 ---
@@ -65,3 +66,34 @@ import { E_LOCK_FAILED } from '@litert/concurrent';
 ### Notes
 
 - Thrown by `MemoryMutex.run()` and `MemoryMutex.wrap()` when the lock is not available.
+
+---
+
+## `E_CONCURRENCY_LIMITED`
+
+The rejection reason when a `ConcurrentRunner` is full and either
+`ConcurrentRunner.REJECT_ON_FULL` is selected or the `waitQueueDepth` queue limit is reached. It extends `UtilityError`, with name `concurrency_limited` and
+message `The concurrency limit has been reached.`
+
+```ts
+import { E_CONCURRENCY_LIMITED } from '@litert/concurrent';
+```
+
+## `E_INVALID_CONCURRENT_RUNNER_INPUT`
+
+The rejection reason when the task supplied to `ConcurrentRunner.run()` is not
+a function. It extends `UtilityError`.
+
+```ts
+import { E_INVALID_CONCURRENT_RUNNER_INPUT } from '@litert/concurrent';
+```
+
+## `E_INVALID_CONCURRENT_RUNNER_OPTIONS`
+
+Thrown for invalid `ConcurrentRunner` constructor arguments or property
+assignments, or used as the rejection reason for invalid `run()` options.
+It extends `UtilityError`.
+
+```ts
+import { E_INVALID_CONCURRENT_RUNNER_OPTIONS } from '@litert/concurrent';
+```

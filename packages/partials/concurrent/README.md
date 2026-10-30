@@ -22,6 +22,63 @@ npm i @litert/concurrent --save
 
 ## Usage
 
+### ConcurrentRunner
+
+The `ConcurrentRunner` class limits how many asynchronous tasks run at the same
+time. Tasks wait in FIFO order when the runner is at full capacity.
+
+Tasks run continuously rather than in batches. With `concurrency: 2`, for example,
+tasks A and B can start together. When A finishes, the next waiting task C can
+start while B is still running; C does not wait for both A and B to finish.
+
+You can think of this as a configured number of independent logical workers, each
+running one asynchronous task at a time and taking the next waiting task when
+its current task completes or fails. These workers describe the scheduling
+model: ConcurrentRunner does not create threads or execute JavaScript callbacks
+in parallel. Asynchronous operations can overlap while JavaScript execution
+continues on the calling thread.
+
+This example downloads three CSV reports with at most two downloads in progress.
+Replace `https://reports.example.com` with your reporting service's address.
+
+```ts
+import { ConcurrentRunner } from '@litert/concurrent';
+
+const runner = new ConcurrentRunner({
+    concurrency: 2,
+    waitQueueDepth: 1,
+});
+
+const reports = await Promise.all(
+    ['sales', 'inventory', 'orders'].map((name) => runner.run(async () => {
+        const response = await fetch(`https://reports.example.com/${name}.csv`);
+
+        if (!response.ok) {
+            throw new Error(`Failed to download ${name}: HTTP ${response.status}`);
+        }
+
+        return response.text();
+    }))
+);
+
+console.log(reports); // CSV contents in sales, inventory, orders order.
+```
+
+The third download waits until one of the first two finishes reading its response
+body. `run()` forwards each task's result or error. When a task finishes, the next
+waiting task can start.
+
+Set `defaultWaitTimeoutMs`, or `waitTimeoutMs` for one `run()` call, to a positive
+integer to limit queue waiting time in milliseconds, `ConcurrentRunner.NO_WAIT_TIMEOUT`
+to wait indefinitely (the default), or `ConcurrentRunner.REJECT_ON_FULL` to reject
+immediately when the runner is at full capacity. These options do not limit execution time.
+
+`waitQueueDepth` limits the number of waiting tasks: `0` disallows queuing, while
+`ConcurrentRunner.UNLIMITED_QUEUE_DEPTH` removes the queue-length limit (the default).
+Tasks rejected because the runner or queue is full reject with `E_CONCURRENCY_LIMITED`.
+You can change `concurrency`, `defaultWaitTimeoutMs`, and `waitQueueDepth` at runtime.
+Use `runningTasks` and `pendingTasks` to inspect the number of running and waiting tasks.
+
 ### DebounceController
 
 The `DebounceController` class can be used to debounce function calls, to reduce

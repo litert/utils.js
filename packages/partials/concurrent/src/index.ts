@@ -19,6 +19,7 @@ export * from './Classes/BatchBuffer.js';
 export * from './Classes/DebounceController.js';
 export * from './Classes/SlideWindowCounter.js';
 export * from './Classes/CountingRateLimiter.js';
+export * from './Classes/ConcurrentRunner/index.js';
 export * from './Classes/TokenBucketRateLimiter.js';
 export * from './Classes/LeakyBucketRateLimiter.js';
 export * from './Classes/TokenBucketRateLimiterManager.js';

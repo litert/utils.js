@@ -39,6 +39,9 @@ const mutex = new LibConcurrent.MemoryMutex();
 
 | Symbol | Description |
 | --- | --- |
+| [`E_CONCURRENCY_LIMITED`](Errors.md#e_concurrency_limited) | Thrown when a full runner cannot accept another waiting task |
+| [`E_INVALID_CONCURRENT_RUNNER_INPUT`](Errors.md#e_invalid_concurrent_runner_input) | Thrown when a runner task is not a function |
+| [`E_INVALID_CONCURRENT_RUNNER_OPTIONS`](Errors.md#e_invalid_concurrent_runner_options) | Thrown for invalid runner options |
 | [`E_RATE_LIMITED`](Errors.md#e_rate_limited) | Thrown when a rate limiter blocks a call |
 | [`E_BREAKER_OPENED`](Errors.md#e_breaker_opened) | Thrown when a circuit/manual breaker is open |
 | [`E_LOCK_FAILED`](Errors.md#e_lock_failed) | Thrown when a mutex lock cannot be acquired |
@@ -69,9 +72,18 @@ Class-specific option and event interfaces are documented on each class's page.
 
 | Class | Description |
 | --- | --- |
+| [`ConcurrentRunner`](./classes/ConcurrentRunner.md) | Limits concurrent asynchronous tasks; each completed task allows the next waiting task to start without waiting for a whole batch |
 | [`ThrottleController<T>`](./classes/ThrottleController.md) | Throttles concurrent async function calls — deduplicates in-flight calls by ID |
 | [`DebounceController`](./classes/DebounceController.md) | Debounces a function call with optional max-delay cap |
 | [`BatchBuffer<T>`](./classes/BatchBuffer.md) | Buffers items and delivers them in batches on timer or capacity |
+
+`ConcurrentRunner` schedules tasks continuously rather than in batches. Its
+concurrency limit can be understood as a number of independent logical workers:
+each runs one asynchronous task at a time and takes the next waiting task in FIFO
+order when its current task completes or fails, without waiting for the other
+workers. This is a scheduling model; the runner does not create threads or execute
+JavaScript callbacks in parallel. See its [execution model](./classes/ConcurrentRunner.md#execution-model)
+for an illustration.
 
 ### Counters & Rate Limiters
 

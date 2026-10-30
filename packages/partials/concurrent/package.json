@@ -62,6 +62,12 @@
         "default": "./lib/Classes/CircuitBreaker/index.js"
       }
     },
+    "./class/ConcurrentRunner": {
+      "default": {
+        "types": "./lib/Classes/ConcurrentRunner/index.d.ts",
+        "default": "./lib/Classes/ConcurrentRunner/index.js"
+      }
+    },
     "./class/CountingRateLimiter": {
       "default": {
         "types": "./lib/Classes/CountingRateLimiter.d.ts",
