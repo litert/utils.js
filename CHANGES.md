@@ -1,5 +1,9 @@
 # CHANGES
 
+## Unreleased
+
+- feat(pkg:concurrent): added new class `ConcurrentRunner`.
+
 ## v2.4.0
 
 ### New Features
