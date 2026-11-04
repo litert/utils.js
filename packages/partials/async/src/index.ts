@@ -18,6 +18,7 @@ export * from './Classes/AbortTimeoutController.js';
 export * from './Classes/FiberController.js';
 export * from './Classes/PromiseController.js';
 export * from './Classes/BackgroundRunner.js';
+export * from './Classes/EventEmitter/index.js';
 export * from './Functions/WithTimeout.js';
 export * from './Functions/WithAbortSignal.js';
 export * from './Functions/AutoRetry.js';

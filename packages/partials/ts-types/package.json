@@ -43,6 +43,12 @@
         "types": "./lib/index.d.ts",
         "default": "./lib/index.js"
       }
+    },
+    "./errors": {
+      "default": {
+        "types": "./lib/Errors.d.ts",
+        "default": "./lib/Errors.js"
+      }
     }
   }
 }

@@ -13,8 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { EventEmitter } from 'node:events';
-import { FiberController, IFiberContext, PromiseController, E_TIMEOUT } from '@litert/utils-async';
+import { EventEmitter } from '@litert/utils-async/class/EventEmitter';
+import { FiberController, IFiberContext } from '@litert/utils-async/class/FiberController';
+import { PromiseController } from '@litert/utils-async/class/PromiseController';
+import { E_TIMEOUT } from '@litert/utils-async/errors';
 
 /**
  * The options for the fiber pool.

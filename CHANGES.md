@@ -3,6 +3,7 @@
 ## Unreleased
 
 - feat(pkg:concurrent): added new class `ConcurrentRunner`.
+- feat(pkg:async): added new class `EventEmitter`.
 
 ## v2.4.0
 

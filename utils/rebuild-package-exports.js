@@ -53,8 +53,25 @@ function makeEntry(jsPath, dtsPath) {
 }
 
 /**
+ * Add an errors subpath when the source root has a public error module.
+ * Prefer Errors.ts over Error.ts; directories are not module entrypoints.
+ *
+ * @param {string} srcDir Package source directory
+ * @param {object} exportsMap Export map to update
+ */
+function addErrorsExport(srcDir, exportsMap) {
+    for (const name of ['Errors', 'Error']) {
+        const sourcePath = path.join(srcDir, `${name}.ts`);
+        if (!fs.existsSync(sourcePath) || !fs.statSync(sourcePath).isFile()) continue;
+
+        exportsMap['./errors'] = makeEntry(`./lib/${name}.js`, `./lib/${name}.d.ts`);
+        return;
+    }
+}
+
+/**
  * Scan `dir` for public .ts source files and return their base names (no ext).
- * Excludes test files (*.test.ts) and anything starting with '_' (internals).
+ * Excludes test files, declarations, and anything starting with '_' (internals).
  * Non-.ts entries (sub-directories, etc.) are automatically skipped.
  *
  * @param {string} dir
@@ -63,9 +80,34 @@ function makeEntry(jsPath, dtsPath) {
 function scanTsBasenames(dir) {
     if (!fs.existsSync(dir)) return [];
 
-    return fs.readdirSync(dir)
-        .filter(f => f.endsWith('.ts') && !f.endsWith('.test.ts') && !f.startsWith('_'))
-        .map(f => path.basename(f, '.ts'));
+    return fs.readdirSync(dir, { withFileTypes: true })
+        .filter(entry => entry.isFile() && entry.name.endsWith('.ts')
+            && !entry.name.endsWith('.test.ts')
+            && !entry.name.endsWith('.d.ts') && !entry.name.startsWith('_'))
+        .map(entry => path.basename(entry.name, '.ts'));
+}
+
+/**
+ * Resolve public flat and directory class entrypoints without exposing internals.
+ * @param {string} dir
+ * @returns {Map<string, string>}
+ */
+function scanClassEntries(dir) {
+    const entries = new Map(scanTsBasenames(dir).map(name => [name, name]));
+    if (!fs.existsSync(dir)) return entries;
+
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (!entry.isDirectory() || entry.name.startsWith('_')) continue;
+        const indexPath = path.join(dir, entry.name, 'index.ts');
+        if (!fs.existsSync(indexPath) || !fs.statSync(indexPath).isFile()) continue;
+        if (entries.has(entry.name)) {
+            throw new Error('Conflicting class entrypoints: '
+                + `${path.join(dir, entry.name)}.ts and ${indexPath}`);
+        }
+        entries.set(entry.name, `${entry.name}/index`);
+    }
+
+    return new Map([...entries].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0));
 }
 
 /**
@@ -93,6 +135,7 @@ function updatePackageJson(pkgDir, exportsMap) {
  *
  * Generated keys:
  *   "."                  -> ./lib/index.js
+ *   "./errors"           -> ./lib/Errors.js or ./lib/Error.js (when present)
  *   "./class/<Name>"     -> ./lib/Classes/<Name>.js
  *   "./functions/<Name>" -> ./lib/Functions/<Name>.js
  *
@@ -105,10 +148,12 @@ function buildPartialExports(pkgDir) {
         '.': makeEntry('./lib/index.js', './lib/index.d.ts'),
     };
 
-    for (const name of scanTsBasenames(path.join(srcDir, 'Classes'))) {
+    addErrorsExport(srcDir, exports);
+
+    for (const [name, source] of scanClassEntries(path.join(srcDir, 'Classes'))) {
         exports[`./class/${name}`] = makeEntry(
-            `./lib/Classes/${name}.js`,
-            `./lib/Classes/${name}.d.ts`,
+            `./lib/Classes/${source}.js`,
+            `./lib/Classes/${source}.d.ts`,
         );
     }
 
@@ -169,6 +214,7 @@ function writeNamespaceFile(namespace, pkg) {
  *
  * Generated keys:
  *   "."                       -> ./lib/index.js
+ *   "./errors"                -> ./lib/Errors.js or ./lib/Error.js (when present)
  *   "./namespaces/<Namespace>" -> ./lib/Namespaces/<Namespace>.js
  *
  * @param {{ namespace: string }[]} namespaces
@@ -178,6 +224,8 @@ function buildBundleExports(namespaces) {
     const exports = {
         '.': makeEntry('./lib/index.js', './lib/index.d.ts'),
     };
+
+    addErrorsExport(path.join(BUNDLE_DIR, 'src'), exports);
 
     for (const { namespace } of namespaces) {
         exports[`./namespaces/${namespace}`] = makeEntry(
@@ -198,6 +246,9 @@ console.log('Rebuilding package exports...\n');
 // ── Partial packages ────────────────────────────────────────────────────────
 console.log('Partial packages:');
 
+// Validate every partial before changing package files or bundle namespaces.
+const partials = [];
+
 for (const entry of fs.readdirSync(PARTIALS_DIR, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
 
@@ -206,15 +257,19 @@ for (const entry of fs.readdirSync(PARTIALS_DIR, { withFileTypes: true })) {
 
     if (!fs.existsSync(pkgJsonPath)) continue;
 
-    console.log(`\n  [${entry.name}]`);
-    updatePackageJson(pkgDir, buildPartialExports(pkgDir));
+    partials.push({ name: entry.name, pkgDir, exports: buildPartialExports(pkgDir) });
+}
+
+const namespaces = parseBundleNamespaces();
+
+for (const partial of partials) {
+    console.log(`\n  [${partial.name}]`);
+    updatePackageJson(partial.pkgDir, partial.exports);
 }
 
 // ── Bundle package ──────────────────────────────────────────────────────────
 console.log('\nBundle package:\n');
 console.log('  [bundle]');
-
-const namespaces = parseBundleNamespaces();
 
 for (const { namespace, pkg } of namespaces) {
     writeNamespaceFile(namespace, pkg);

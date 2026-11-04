@@ -50,6 +50,12 @@
         "default": "./lib/index.js"
       }
     },
+    "./errors": {
+      "default": {
+        "types": "./lib/Errors.d.ts",
+        "default": "./lib/Errors.js"
+      }
+    },
     "./class/BatchBuffer": {
       "default": {
         "types": "./lib/Classes/BatchBuffer.d.ts",

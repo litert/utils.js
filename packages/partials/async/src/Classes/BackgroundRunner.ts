@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { EventEmitter } from 'node:events';
+import { EventEmitter } from '../Classes/EventEmitter/index.js';
 import { sleep } from '../Functions/Sleep.js';
 
 export interface IBackgroundRunnerEvents {

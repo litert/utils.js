@@ -1,7 +1,7 @@
 /* eslint-disable */
 import * as NodeTest from 'node:test';
 import * as NodeAssert from 'node:assert';
-import { once } from 'node:events';
+import { once } from '../Classes/EventEmitter/index.js';
 import { sleep } from '../Functions/Sleep.js';
 import { FiberController } from './FiberController.js';
 import * as Errors from '../Errors.js';

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { EventEmitter } from 'node:events';
+import { EventEmitter } from '@litert/utils-async/class/EventEmitter';
 import type { IConstructor } from '@litert/utils-ts-types';
 import { IBreaker, ISimpleFn } from '../Typings.js';
 import * as Errors from '../Errors.js';

@@ -15,7 +15,7 @@
  */
 
 import type { IConstructor } from '@litert/utils-ts-types';
-import { EventEmitter } from 'node:events';
+import { EventEmitter } from '@litert/utils-async/class/EventEmitter';
 import type { IBreaker, ISimpleFn } from '../../Typings.js';
 import type * as dL from './CircuitBreaker.Typings.js';
 import * as Errors from '../../Errors.js';

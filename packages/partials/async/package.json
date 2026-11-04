@@ -48,6 +48,12 @@
         "default": "./lib/index.js"
       }
     },
+    "./errors": {
+      "default": {
+        "types": "./lib/Errors.d.ts",
+        "default": "./lib/Errors.js"
+      }
+    },
     "./class/AbortTimeoutController": {
       "default": {
         "types": "./lib/Classes/AbortTimeoutController.d.ts",
@@ -58,6 +64,12 @@
       "default": {
         "types": "./lib/Classes/BackgroundRunner.d.ts",
         "default": "./lib/Classes/BackgroundRunner.js"
+      }
+    },
+    "./class/EventEmitter": {
+      "default": {
+        "types": "./lib/Classes/EventEmitter/index.d.ts",
+        "default": "./lib/Classes/EventEmitter/index.js"
       }
     },
     "./class/FiberController": {
