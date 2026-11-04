@@ -32,6 +32,24 @@ import { sleep } from '@litert/utils-async';
 await sleep(2000); // Sleep for 2 seconds
 ```
 
+### API `sleepUntil`
+
+Wait until an absolute millisecond timestamp, with optional cancellation and
+support for waits longer than the native timer limit.
+
+```ts
+import { sleepUntil } from '@litert/utils-async';
+
+const publishAt = Date.now() + 1000;
+await sleepUntil(publishAt);
+console.log('Publication window is open.');
+```
+
+Elapsed deadlines resolve without scheduling a timer. Future waits can be
+cancelled with an `AbortSignal`, rejecting with `E_ABORTED`.
+See the [sleepUntil API reference](../../../docs/en/namespaces/async/functions/sleepUntil.md)
+for public import paths, clock behavior and cancellation examples.
+
 ### API `autoRetry`
 
 This API provides automatic retry functionality for (asynchronous) operations.

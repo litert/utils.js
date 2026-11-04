@@ -96,6 +96,12 @@
         "default": "./lib/Functions/Sleep.js"
       }
     },
+    "./functions/SleepUntil": {
+      "default": {
+        "types": "./lib/Functions/SleepUntil.d.ts",
+        "default": "./lib/Functions/SleepUntil.js"
+      }
+    },
     "./functions/WithAbortSignal": {
       "default": {
         "types": "./lib/Functions/WithAbortSignal.d.ts",

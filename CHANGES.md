@@ -4,6 +4,8 @@
 
 - feat(pkg:concurrent): added new class `ConcurrentRunner`.
 - feat(pkg:async): added new class `EventEmitter`.
+- feat(pkg:async): added `sleepUntil` to wait for an absolute millisecond
+  timestamp, with optional cancellation and support for long waits.
 - feat(pkg:string): added `isUpperKebabCase` and `isLowerKebabCase` to validate
   uppercase and lowercase kebab case strings.
 

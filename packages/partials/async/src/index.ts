@@ -23,5 +23,6 @@ export * from './Functions/WithTimeout.js';
 export * from './Functions/WithAbortSignal.js';
 export * from './Functions/AutoRetry.js';
 export * from './Functions/Sleep.js';
+export * from './Functions/SleepUntil.js';
 export * from './Errors.js';
 export type * from './Typings.js';

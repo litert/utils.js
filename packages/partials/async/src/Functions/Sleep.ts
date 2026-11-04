@@ -14,30 +14,7 @@
  * limitations under the License.
  */
 
-import { E_ABORTED } from '../Errors.js';
-
-function doSleep(delayMs: number, signal?: AbortSignal): Promise<void> {
-
-    if (signal?.aborted) {
-
-        return Promise.reject(new E_ABORTED());
-    }
-
-    return new Promise<void>((resolve, reject) => {
-
-        const timer = setTimeout(() => { resolve(); }, delayMs);
-
-        if (signal) {
-
-            signal.addEventListener('abort', () => {
-                clearTimeout(timer);
-                reject(new E_ABORTED());
-            }, { once: true, });
-        }
-    });
-}
-
-const MAX_SAFE_TIMEOUT = 0x7FFFFFFF;
+import * as iSleep from './_internal/sleep.js';
 
 /**
  * Sleep for a specified duration.
@@ -63,14 +40,14 @@ export async function sleep(delayMs: number, signal?: AbortSignal): Promise<void
         return;
     }
 
-    while (delayMs > MAX_SAFE_TIMEOUT) {
+    while (delayMs > iSleep.MAX_SAFE_TIMEOUT) {
 
-        await doSleep(MAX_SAFE_TIMEOUT, signal);
-        delayMs -= MAX_SAFE_TIMEOUT;
+        await iSleep.doSleep(iSleep.MAX_SAFE_TIMEOUT, signal);
+        delayMs -= iSleep.MAX_SAFE_TIMEOUT;
     }
 
     if (delayMs > 0) {
 
-        await doSleep(delayMs, signal);
+        await iSleep.doSleep(delayMs, signal);
     }
 }

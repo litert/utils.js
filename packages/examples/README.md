@@ -69,7 +69,7 @@ functions and `ts-types` utilities are flat exports of `LibUtils`.
 
 ## Example index
 
-There are 101 example pairs across 10 subpackages.
+There are 102 example pairs across 10 subpackages.
 The tables list the primary API and any additional exports demonstrated alongside
 it. Deprecated public aliases remain demonstrated with replacement
 guidance in their source files.
@@ -77,7 +77,7 @@ guidance in their source files.
 | Library | Package | Example pairs |
 | --- | --- | --- |
 | [array](#array) | `@litert/utils-array` | 3 |
-| [async](#async) | `@litert/utils-async` | 14 |
+| [async](#async) | `@litert/utils-async` | 15 |
 | [concurrent](#concurrent) | `@litert/concurrent` | 16 |
 | [flow-control](#flow-control) | `@litert/utils-flow-control` | 2 |
 | [network](#network) | `@litert/utils-network` | 6 |
@@ -113,6 +113,7 @@ Run background notifications, retry operations, and handle timeouts and cancella
 | `equalJitter` | [.ts](src/async/Function.EqualJitter.ts) | [.mts](src/async/Function.EqualJitter.mts) | `IRetryDelayJitterFunction` |
 | `fullJitter` | [.ts](src/async/Function.FullJitter.ts) | [.mts](src/async/Function.FullJitter.mts) | `IRetryDelayJitterFunction` |
 | `sleep` | [.ts](src/async/Function.Sleep.ts) | [.mts](src/async/Function.Sleep.mts) | — |
+| `sleepUntil` | [.ts](src/async/Function.SleepUntil.ts) | [.mts](src/async/Function.SleepUntil.mts) | `E_ABORTED` |
 | `withAbortSignal` | [.ts](src/async/Function.WithAbortSignal.ts) | [.mts](src/async/Function.WithAbortSignal.mts) | `IWithAbortSignalOptions`, `E_ABORTED` |
 | `withTimeout` | [.ts](src/async/Function.WithTimeout.ts) | [.mts](src/async/Function.WithTimeout.mts) | `IWithTimeoutOptions`, `IAsyncErrorContext`, `E_TIMEOUT` |
 

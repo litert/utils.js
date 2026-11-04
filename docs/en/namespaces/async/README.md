@@ -47,6 +47,7 @@ LibAsync.autoRetry(...);
 | Name | Description |
 |------|-------------|
 | [`sleep`](./functions/sleep.md) | Delays for the given number of milliseconds, optionally abortable. |
+| [`sleepUntil`](./functions/sleepUntil.md) | Waits until an absolute millisecond timestamp, optionally abortable. |
 | [`once`](./functions/once.md) | Waits for one emitter or EventTarget event, with typed argument tuples and optional cancellation. |
 | [`withTimeout`](./functions/withTimeout.md) | Wraps a Promise or async function with a timeout. |
 | [`withAbortSignal`](./functions/withAbortSignal.md) | Wraps a Promise or async function with an `AbortSignal`. |
