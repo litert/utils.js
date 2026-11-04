@@ -26,28 +26,54 @@ async function sleep(delayMs: number, signal?: AbortSignal): Promise<void>;
 
 - Parameter `signal?: AbortSignal`
 
-  Optional abort signal. If the signal fires before the delay expires, the sleep is cancelled and the promise rejects with [`E_ABORTED`](../Errors.md#e_aborted).
+  Optional abort signal. For a positive delay, cancellation rejects the promise
+  with [`E_ABORTED`](../Errors.md#e_aborted). Ignored when `delayMs` is `0`.
 
 ## Return Value
 
 A `Promise<void>` that resolves after `delayMs` milliseconds.
 
+When `delayMs` is `0`, the function waits for a zero-delay timer before resolving,
+even if the supplied signal is already aborted.
+
 ## Error Handling
 
-- `TypeError` — Thrown (not rejected) if `delayMs` is not a non-negative safe integer.
-- `E_ABORTED` — The promise rejects if the `signal` fires before the sleep completes. If the signal was already aborted when `sleep` is called, it rejects immediately.
+- `TypeError` — The promise rejects if `delayMs` is not a non-negative safe integer.
+- [`E_ABORTED`](../Errors.md#e_aborted) — For a positive delay, the promise rejects
+  if the signal fires before the sleep completes, or rejects immediately if the
+  signal is already aborted. A zero delay ignores cancellation and resolves
+  normally.
 
 ## Examples
 
 ```ts
-import { sleep } from '@litert/utils-async';
+import * as UtilAsync from '@litert/utils-async';
 
 // Simple delay
-await sleep(1000); // waits 1 second
+await UtilAsync.sleep(1000); // waits 1 second
 
 // Abortable sleep
 const ac = new AbortController();
-setTimeout(() => ac.abort(), 500);
+const cancelTimer = setTimeout(() => {
 
-await sleep(2000, ac.signal); // resolves after ~500ms due to abort
+    ac.abort();
+}, 500);
+
+try {
+
+    await UtilAsync.sleep(2000, ac.signal); // rejects after about 500ms
+}
+catch (error) {
+
+    if (!(error instanceof UtilAsync.E_ABORTED)) {
+
+        throw error;
+    }
+
+    console.log('Sleep cancelled.');
+}
+finally {
+
+    clearTimeout(cancelTimer);
+}
 ```
