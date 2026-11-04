@@ -69,22 +69,21 @@ functions and `ts-types` utilities are flat exports of `LibUtils`.
 
 ## Example index
 
-There are 97 example pairs covering 181 public leaf exports across 10 subpackages.
+There are 101 example pairs across 10 subpackages.
 The tables list the primary API and any additional exports demonstrated alongside
-it. A namespace such as `Units` is an access path; its public members are counted
-individually. Deprecated public aliases remain demonstrated with replacement
+it. Deprecated public aliases remain demonstrated with replacement
 guidance in their source files.
 
 | Library | Package | Example pairs |
 | --- | --- | --- |
 | [array](#array) | `@litert/utils-array` | 3 |
-| [async](#async) | `@litert/utils-async` | 12 |
+| [async](#async) | `@litert/utils-async` | 14 |
 | [concurrent](#concurrent) | `@litert/concurrent` | 16 |
 | [flow-control](#flow-control) | `@litert/utils-flow-control` | 2 |
 | [network](#network) | `@litert/utils-network` | 6 |
 | [number](#number) | `@litert/utils-number` | 2 |
 | [object](#object) | `@litert/utils-object` | 11 |
-| [string](#string) | `@litert/utils-string` | 23 |
+| [string](#string) | `@litert/utils-string` | 25 |
 | [test](#test) | `@litert/utils-test` | 3 |
 | [ts-types](#ts-types) | `@litert/utils-ts-types` | 19 |
 
@@ -202,9 +201,11 @@ Parse configuration and units, normalize text, validate names, and escape output
 | `includeEvilWhitespaceChars` | [.ts](src/string/Function.IncludeEvilWhitespaceChars.ts) | [.mts](src/string/Function.IncludeEvilWhitespaceChars.mts) | — |
 | `isEmailAddress` | [.ts](src/string/Function.IsEmailAddress.ts) | [.mts](src/string/Function.IsEmailAddress.mts) | `IEmailValidationOptions` |
 | `isLowerCamelCase` | [.ts](src/string/Function.IsLowerCamelCase.ts) | [.mts](src/string/Function.IsLowerCamelCase.mts) | — |
+| `isLowerKebabCase` | [.ts](src/string/Function.IsLowerKebabCase.ts) | [.mts](src/string/Function.IsLowerKebabCase.mts) | — |
 | `isLowerSnakeCase` | [.ts](src/string/Function.IsLowerSnakeCase.ts) | [.mts](src/string/Function.IsLowerSnakeCase.mts) | — |
 | `isPascalCase` | [.ts](src/string/Function.IsPascalCase.ts) | [.mts](src/string/Function.IsPascalCase.mts) | — |
 | `isUpperCamelCase` | [.ts](src/string/Function.IsUpperCamelCase.ts) | [.mts](src/string/Function.IsUpperCamelCase.mts) | — |
+| `isUpperKebabCase` | [.ts](src/string/Function.IsUpperKebabCase.ts) | [.mts](src/string/Function.IsUpperKebabCase.mts) | — |
 | `isUpperSnakeCase` | [.ts](src/string/Function.IsUpperSnakeCase.ts) | [.mts](src/string/Function.IsUpperSnakeCase.mts) | — |
 | `parseBooleanValue` | [.ts](src/string/Function.ParseBooleanValue.ts) | [.mts](src/string/Function.ParseBooleanValue.mts) | `IParseBooleanValueOptions`, `DEFAULT_BOOLEAN_VALUE_MAPPINGS` |
 | `parseKeyValue` | [.ts](src/string/Function.ParseKeyValue.ts) | [.mts](src/string/Function.ParseKeyValue.mts) | `IParseKeyValueOptions` |

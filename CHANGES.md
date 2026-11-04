@@ -4,6 +4,8 @@
 
 - feat(pkg:concurrent): added new class `ConcurrentRunner`.
 - feat(pkg:async): added new class `EventEmitter`.
+- feat(pkg:string): added `isUpperKebabCase` and `isLowerKebabCase` to validate
+  uppercase and lowercase kebab case strings.
 
 ## v2.4.0
 

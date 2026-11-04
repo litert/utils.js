@@ -43,6 +43,20 @@ NodeTest.describe('Module String - Function NameCase', () => {
         NodeAssert.strictEqual(NameCases.isPascalCase('A1B2C3'), true);
     });
 
+    NodeTest.it('B-M-00007: Should return true for valid Upper Kebab Case strings', () => {
+
+        NodeAssert.strictEqual(NameCases.isUpperKebabCase('UPPER-KEBAB-CASE'), true);
+        NodeAssert.strictEqual(NameCases.isUpperKebabCase('A1-B2-C3'), true);
+        NodeAssert.strictEqual(NameCases.isUpperKebabCase('UPPER'), true);
+    });
+
+    NodeTest.it('B-M-00008: Should return true for valid Lower Kebab Case strings', () => {
+
+        NodeAssert.strictEqual(NameCases.isLowerKebabCase('lower-kebab-case'), true);
+        NodeAssert.strictEqual(NameCases.isLowerKebabCase('a1-b2-c3'), true);
+        NodeAssert.strictEqual(NameCases.isLowerKebabCase('lower'), true);
+    });
+
     // ─── Black-Box: Failure Flow ─────────────────────────
 
     NodeTest.it('B-F-00001: Should return false for invalid Upper Snake Case strings', () => {
@@ -87,5 +101,55 @@ NodeTest.describe('Module String - Function NameCase', () => {
         NodeAssert.strictEqual(NameCases.isPascalCase('Pascal_Case'), false);
         NodeAssert.strictEqual(NameCases.isPascalCase('1PascalCase'), false);
         NodeAssert.strictEqual(NameCases.isPascalCase(''), false);
+    });
+
+    NodeTest.it('B-F-00006: Should return false for invalid Upper Kebab Case strings', () => {
+
+        const invalidNames = [
+            'lower-kebab-case', 'Upper-Kebab-Case', 'UPPER_SNAKE_CASE',
+            'UpperCamelCase', '1A-B2', '123', 'UPPER KEBAB', 'UPPER.KEBAB',
+            ' UPPER-KEBAB', 'UPPER-KEBAB ', 'UPPER-KEBAB\n', 'É-CASE',
+        ];
+
+        for (const name of invalidNames) {
+
+            NodeAssert.strictEqual(NameCases.isUpperKebabCase(name), false, `input: ${JSON.stringify(name)}`);
+        }
+    });
+
+    NodeTest.it('B-F-00007: Should return false for invalid Lower Kebab Case strings', () => {
+
+        const invalidNames = [
+            'UPPER-KEBAB-CASE', 'Lower-Kebab-Case', 'lower_snake_case',
+            'lowerCamelCase', '1a-b2', '123', 'lower kebab', 'lower.kebab',
+            ' lower-kebab', 'lower-kebab ', 'lower-kebab\n', 'é-case',
+        ];
+
+        for (const name of invalidNames) {
+
+            NodeAssert.strictEqual(NameCases.isLowerKebabCase(name), false, `input: ${JSON.stringify(name)}`);
+        }
+    });
+
+    // ─── Black-Box: Edge Cases ───────────────────────────
+
+    NodeTest.it('B-E-00001: Should handle Upper Kebab Case boundaries', () => {
+
+        NodeAssert.strictEqual(NameCases.isUpperKebabCase('A'), true);
+        NodeAssert.strictEqual(NameCases.isUpperKebabCase(''), false);
+        NodeAssert.strictEqual(NameCases.isUpperKebabCase('-'), false);
+        NodeAssert.strictEqual(NameCases.isUpperKebabCase('-A'), false);
+        NodeAssert.strictEqual(NameCases.isUpperKebabCase('A-'), false);
+        NodeAssert.strictEqual(NameCases.isUpperKebabCase('A--B'), false);
+    });
+
+    NodeTest.it('B-E-00002: Should handle Lower Kebab Case boundaries', () => {
+
+        NodeAssert.strictEqual(NameCases.isLowerKebabCase('a'), true);
+        NodeAssert.strictEqual(NameCases.isLowerKebabCase(''), false);
+        NodeAssert.strictEqual(NameCases.isLowerKebabCase('-'), false);
+        NodeAssert.strictEqual(NameCases.isLowerKebabCase('-a'), false);
+        NodeAssert.strictEqual(NameCases.isLowerKebabCase('a-'), false);
+        NodeAssert.strictEqual(NameCases.isLowerKebabCase('a--b'), false);
     });
 });

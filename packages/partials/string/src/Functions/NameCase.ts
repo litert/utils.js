@@ -53,6 +53,39 @@ export function isLowerSnakeCase(text: string): boolean {
     return REGEX_LOWER_SNAKE_CASE.test(text);
 }
 
+const REGEX_UPPER_KEBAB_CASE = /^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$/;
+const REGEX_LOWER_KEBAB_CASE = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+
+/**
+ * Check if a string is in Upper Kebab Case format (e.g. `UPPER-KEBAB-CASE`).
+ *
+ * @param text The string to check.
+ *
+ * @returns `true` if the string is in Upper Kebab Case format, otherwise `false`.
+ * @example `isUpperKebabCase('UPPER-KEBAB-CASE') -> true`
+ * @example `isUpperKebabCase('lower-kebab-case') -> false`
+ * @example `isUpperKebabCase('') -> false`
+ */
+export function isUpperKebabCase(text: string): boolean {
+
+    return REGEX_UPPER_KEBAB_CASE.test(text);
+}
+
+/**
+ * Check if a string is in Lower Kebab Case format (e.g. `lower-kebab-case`).
+ *
+ * @param text The string to check.
+ *
+ * @returns `true` if the string is in Lower Kebab Case format, otherwise `false`.
+ * @example `isLowerKebabCase('lower-kebab-case') -> true`
+ * @example `isLowerKebabCase('UPPER-KEBAB-CASE') -> false`
+ * @example `isLowerKebabCase('') -> false`
+ */
+export function isLowerKebabCase(text: string): boolean {
+
+    return REGEX_LOWER_KEBAB_CASE.test(text);
+}
+
 const REGEX_LOWER_CAMEL_CASE = /^[a-z][a-zA-Z0-9]*$/;
 const REGEX_UPPER_CAMEL_CASE = /^[A-Z][a-zA-Z0-9]*$/;
 

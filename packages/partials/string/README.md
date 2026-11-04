@@ -20,6 +20,27 @@ The utility functions/classes/constants about string for JavaScript/TypeScript.
 npm i @litert/utils-string --save
 ```
 
+## Name Case Validation
+
+Check whether a string uses uppercase or lowercase kebab case:
+
+| Function | Description |
+| --- | --- |
+| [`isUpperKebabCase`](../../../docs/en/namespaces/string/functions/isUpperKebabCase.md) | Checks `UPPER-KEBAB-CASE` format. |
+| [`isLowerKebabCase`](../../../docs/en/namespaces/string/functions/isLowerKebabCase.md) | Checks `lower-kebab-case` format. |
+
+```ts
+import * as StringUtils from '@litert/utils-string';
+
+StringUtils.isUpperKebabCase('UPPER-KEBAB-CASE'); // true
+StringUtils.isLowerKebabCase('lower-kebab-case'); // true
+StringUtils.isLowerKebabCase('lower_snake_case'); // false
+```
+
+Names must start with an ASCII letter of the matching case. Digits are allowed
+after the first letter, and segments are separated by single hyphens. Empty
+strings, leading or trailing hyphens, and consecutive hyphens return `false`.
+
 ## Documentation
 
 - [en-US](https://litert.org/projects/utils.js/en/api/namespaces/string/)

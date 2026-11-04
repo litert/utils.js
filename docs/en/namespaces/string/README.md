@@ -20,11 +20,11 @@ And then import from it.
 
 ```ts
 import * as LibUtils from '@litert/utils';
-LibUtils.String.nameCase(str);
+LibUtils.String.isLowerKebabCase('lower-kebab-case'); // true
 
 // or
 import { String as LibString } from '@litert/utils';
-LibString.nameCase(str);
+LibString.isUpperKebabCase('UPPER-KEBAB-CASE'); // true
 ```
 
 ## Exports
@@ -52,6 +52,8 @@ LibString.nameCase(str);
 | [`toMacString`](./functions/toMacString.md) | Converts all line endings to Mac-style (`\r`). |
 | [`isUpperSnakeCase`](./functions/isUpperSnakeCase.md) | Checks if a string is in `UPPER_SNAKE_CASE` format. |
 | [`isLowerSnakeCase`](./functions/isLowerSnakeCase.md) | Checks if a string is in `lower_snake_case` format. |
+| [`isUpperKebabCase`](./functions/isUpperKebabCase.md) | Checks if a string is in `UPPER-KEBAB-CASE` format. |
+| [`isLowerKebabCase`](./functions/isLowerKebabCase.md) | Checks if a string is in `lower-kebab-case` format. |
 | [`isUpperCamelCase`](./functions/isUpperCamelCase.md) | Checks if a string is in `UpperCamelCase` format. |
 | [`isPascalCase`](./functions/isPascalCase.md) | Alias for `isUpperCamelCase`. Checks PascalCase format. |
 | [`isLowerCamelCase`](./functions/isLowerCamelCase.md) | Checks if a string is in `lowerCamelCase` format. |
