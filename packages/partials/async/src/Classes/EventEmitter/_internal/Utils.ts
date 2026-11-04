@@ -79,7 +79,7 @@ export function isCompatibleEmitter(emitter: unknown): emitter is tL.ICompatible
 }
 
 export interface IStrategy {
-    
+
     readonly hasErrorEvent: boolean;
 
     once(eventName: tL.IEventName, listener: tL.IEventListener): void;
