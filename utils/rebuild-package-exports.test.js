@@ -22,6 +22,8 @@ function createFixture(context) {
     context.after(() => fs.rmSync(root, { recursive: true, force: true }));
     writeFixtureFile(root, `utils/${SCRIPT_NAME}`,
         fs.readFileSync(path.join(__dirname, SCRIPT_NAME), 'utf8'));
+    writeFixtureFile(root, 'utils/update-license.js',
+        fs.readFileSync(path.join(__dirname, 'update-license.js'), 'utf8'));
     fs.mkdirSync(path.join(root, 'packages', 'partials'), { recursive: true });
     writeFixtureFile(root, 'packages/bundle/package.json', JSON.stringify({
         name: '@fixture/bundle', private: true,
@@ -83,11 +85,25 @@ describe('Package export generation CLI', () => {
         const namespacePath = path.join(root, 'packages/bundle/src/Namespaces/Async.ts');
         assert.match(fs.readFileSync(namespacePath, 'utf8'),
             /export \* from '@fixture\/async';/);
+        assert.match(fs.readFileSync(namespacePath, 'utf8'),
+            new RegExp(`Copyright ${new Date().getFullYear()} Angus\\.Fenying`));
         const before = fs.readFileSync(path.join(root, 'packages/partials/async/package.json'), 'utf8');
         const namespaceBefore = fs.readFileSync(namespacePath, 'utf8');
         assert.equal(runGenerator(root).status, 0);
         assert.equal(fs.readFileSync(path.join(root, 'packages/partials/async/package.json'), 'utf8'), before);
         assert.equal(fs.readFileSync(namespacePath, 'utf8'), namespaceBefore);
+    });
+
+    it('B-M-00003: Uses the shared license method for namespace sources', context => {
+        const root = createFixture(context);
+        writeFixtureFile(root, 'utils/update-license.js',
+            "module.exports.addLicenseHeader = source => '/* shared license method */\\n' + source;\n");
+
+        const run = runGenerator(root);
+        assert.ifError(run.error);
+        assert.equal(run.status, 0, run.stderr);
+        assert.equal(fs.readFileSync(path.join(root, 'packages/bundle/src/Namespaces/Async.ts'), 'utf8'),
+            "/* shared license method */\nexport * from '@fixture/async';\n");
     });
 
     it('B-M-00002: Exports plural and singular error modules from partials and the bundle', context => {

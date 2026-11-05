@@ -10,6 +10,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { addLicenseHeader } = require('./update-license.js');
 
 const ROOT        = path.resolve(__dirname, '..');
 const PARTIALS_DIR = path.join(ROOT, 'packages', 'partials');
@@ -18,23 +19,6 @@ const BUNDLE_DIR   = path.join(ROOT, 'packages', 'bundle');
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-const LICENSE_HEADER = `\
-/**
- * Copyright 2026 Angus.Fenying <fenying@litert.org>
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *   https://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */`;
 
 /**
  * Build a single export entry with ESM + TypeScript types conditions.
@@ -203,7 +187,7 @@ function writeNamespaceFile(namespace, pkg) {
     fs.mkdirSync(nsDir, { recursive: true });
 
     const filePath = path.join(nsDir, `${namespace}.ts`);
-    const content  = `${LICENSE_HEADER}\n\nexport * from '${pkg}';\n`;
+    const content  = addLicenseHeader(`export * from '${pkg}';\n`);
 
     fs.writeFileSync(filePath, content, 'utf8');
     console.log(`  Created  ${path.relative(ROOT, filePath)}`);

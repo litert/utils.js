@@ -11,6 +11,7 @@
     "typecheck": "npm run build",
     "build-watch": "bash ./utils/build-watch.sh",
     "prepare": "./utils/init.sh",
+    "update-license": "node ./utils/update-license.js packages/bundle packages/partials",
     "test": "node --enable-source-maps --test --experimental-test-coverage packages/**/*.test.js"
   },
   "keywords": [],
