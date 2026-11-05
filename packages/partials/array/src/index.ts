@@ -15,6 +15,9 @@
  */
 
 export * from './Functions/Deduplicate.js';
+export * from './Functions/Diff.js';
+export * from './Functions/Equals.js';
 export * from './Functions/Intersection.js';
 export * from './Functions/ToChunks.js';
 export * from './Functions/ToDict.js';
+export * from './Functions/Union.js';

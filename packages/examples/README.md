@@ -38,7 +38,7 @@ The examples package uses NodeNext with `type: commonjs`: `.ts` compiles to
 CommonJS and `.mts` compiles to ES modules. The utility packages themselves use
 ES modules. Node 22.6 needs `--experimental-require-module` for the CommonJS
 examples; the batch runner supplies this flag. Validation was performed on
-Node 24.21.0.
+Node 24.22.1.
 
 ## Import patterns
 
@@ -69,14 +69,14 @@ functions and `ts-types` utilities are flat exports of `LibUtils`.
 
 ## Example index
 
-There are 102 example pairs across 10 subpackages.
+There are 106 example pairs across 10 subpackages.
 The tables list the primary API and any additional exports demonstrated alongside
 it. Deprecated public aliases remain demonstrated with replacement
 guidance in their source files.
 
 | Library | Package | Example pairs |
 | --- | --- | --- |
-| [array](#array) | `@litert/utils-array` | 3 |
+| [array](#array) | `@litert/utils-array` | 7 |
 | [async](#async) | `@litert/utils-async` | 15 |
 | [concurrent](#concurrent) | `@litert/concurrent` | 16 |
 | [flow-control](#flow-control) | `@litert/utils-flow-control` | 2 |
@@ -89,13 +89,18 @@ guidance in their source files.
 
 ### array
 
-Deduplicate product records, split delivery batches, and build lookup dictionaries.
+Deduplicate imported contacts, find shared, merged and remaining contact lists,
+compare ordered invoice lines, split delivery batches, and build lookup dictionaries.
 
 | API | CommonJS source | ES module source | Supporting exports |
 | --- | --- | --- | --- |
 | `deduplicate` | [.ts](src/array/Function.Deduplicate.ts) | [.mts](src/array/Function.Deduplicate.mts) | `IDeduplicateFn` (deprecated; use `typeof deduplicate`) |
+| `diff` | [.ts](src/array/Function.Diff.ts) | [.mts](src/array/Function.Diff.mts) | — |
+| `equals` | [.ts](src/array/Function.Equals.ts) | [.mts](src/array/Function.Equals.mts) | — |
+| `intersection` | [.ts](src/array/Function.Intersection.ts) | [.mts](src/array/Function.Intersection.mts) | — |
 | `toChunks` | [.ts](src/array/Function.ToChunks.ts) | [.mts](src/array/Function.ToChunks.mts) | — |
 | `toDict` | [.ts](src/array/Function.ToDict.ts) | [.mts](src/array/Function.ToDict.mts) | — |
+| `union` | [.ts](src/array/Function.Union.ts) | [.mts](src/array/Function.Union.mts) | — |
 
 ### async
 

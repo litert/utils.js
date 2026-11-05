@@ -81,6 +81,51 @@ NodeTest.describe('Module Array - Function Intersection', () => {
         }
     });
 
+    NodeTest.it('B-F-00003: [BUG] Should validate array arguments before callbacks and fast paths', () => {
+
+        const invalidInputs: Array<[string, unknown]> = [
+            ['undefined', undefined],
+            ['null', null],
+            ['false', false],
+            ['zero', 0],
+            ['number', 1],
+            ['empty string', ''],
+            ['string', 'items'],
+            ['object', {}],
+            ['array-like object', { '0': 1, 'length': 1 }],
+            ['Set', new Set([1])],
+            ['typed array', new Uint8Array([1])]
+        ];
+        let calls = 0;
+        const callback = (): never => {
+
+            calls++;
+            throw new Error('Invalid arrays must not invoke callbacks');
+        };
+
+        for (const [label, input] of invalidInputs) {
+
+            for (const suppliedCallback of [undefined, callback, {}]) {
+
+                NodeAssert.throws(() => intersection(input as never, [], suppliedCallback as never), {
+                    'name': 'TypeError',
+                    'message': 'a and b must be arrays'
+                }, `${label}: a validation must precede callbacks and fast paths`);
+                NodeAssert.throws(() => intersection([], input as never, suppliedCallback as never), {
+                    'name': 'TypeError',
+                    'message': 'a and b must be arrays'
+                }, `${label}: b validation must precede callbacks and fast paths`);
+            }
+
+            NodeAssert.throws(() => intersection(input as never, input as never, {} as never), {
+                'name': 'TypeError',
+                    'message': 'a and b must be arrays'
+            }, `${label}: invalid arrays must be rejected before the callback`);
+        }
+
+        NodeAssert.strictEqual(calls, 0);
+    });
+
     NodeTest.it('B-E-00001: Should return a new empty array for empty or disjoint inputs', () => {
 
         const empty: readonly number[] = Object.freeze([]);

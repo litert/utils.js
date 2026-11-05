@@ -26,8 +26,8 @@ Check whether a string uses uppercase or lowercase kebab case:
 
 | Function | Description |
 | --- | --- |
-| [`isUpperKebabCase`](../../../docs/en/namespaces/string/functions/isUpperKebabCase.md) | Checks `UPPER-KEBAB-CASE` format. |
-| [`isLowerKebabCase`](../../../docs/en/namespaces/string/functions/isLowerKebabCase.md) | Checks `lower-kebab-case` format. |
+| [`isUpperKebabCase`](https://litert.org/projects/utils.js/en/api/namespaces/string/functions/isUpperKebabCase.html) | Checks `UPPER-KEBAB-CASE` format. |
+| [`isLowerKebabCase`](https://litert.org/projects/utils.js/en/api/namespaces/string/functions/isLowerKebabCase.html) | Checks `lower-kebab-case` format. |
 
 ```ts
 import * as StringUtils from '@litert/utils-string';

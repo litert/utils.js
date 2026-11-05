@@ -51,6 +51,24 @@
         "default": "./lib/Functions/Deduplicate.js"
       }
     },
+    "./functions/Diff": {
+      "default": {
+        "types": "./lib/Functions/Diff.d.ts",
+        "default": "./lib/Functions/Diff.js"
+      }
+    },
+    "./functions/Equals": {
+      "default": {
+        "types": "./lib/Functions/Equals.d.ts",
+        "default": "./lib/Functions/Equals.js"
+      }
+    },
+    "./functions/Intersection": {
+      "default": {
+        "types": "./lib/Functions/Intersection.d.ts",
+        "default": "./lib/Functions/Intersection.js"
+      }
+    },
     "./functions/ToChunks": {
       "default": {
         "types": "./lib/Functions/ToChunks.d.ts",
@@ -61,6 +79,12 @@
       "default": {
         "types": "./lib/Functions/ToDict.d.ts",
         "default": "./lib/Functions/ToDict.js"
+      }
+    },
+    "./functions/Union": {
+      "default": {
+        "types": "./lib/Functions/Union.d.ts",
+        "default": "./lib/Functions/Union.js"
       }
     }
   }

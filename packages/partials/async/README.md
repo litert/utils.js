@@ -47,7 +47,7 @@ console.log('Publication window is open.');
 
 Elapsed deadlines resolve without scheduling a timer. Future waits can be
 cancelled with an `AbortSignal`, rejecting with `E_ABORTED`.
-See the [sleepUntil API reference](../../../docs/en/namespaces/async/functions/sleepUntil.md)
+See the [sleepUntil API reference](https://litert.org/projects/utils.js/en/api/namespaces/async/functions/sleepUntil.html)
 for public import paths, clock behavior and cancellation examples.
 
 ### API `autoRetry`

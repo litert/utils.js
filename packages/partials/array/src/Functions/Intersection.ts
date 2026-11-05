@@ -17,18 +17,27 @@
 import type * as tT from '@litert/utils-ts-types';
 
 /**
- * Return the unique elements common to two arrays of basic values.
+ * Return the elements shared by two arrays, without duplicates.
  *
- * @param a         The array supplying the result elements and their order.
- * @param b         The array supplying the keys to retain.
- * @param makeKey   An optional key generator applied to both arrays.
+ * For arrays of basic values, makeKey may be omitted. Provide makeKey to
+ * compare the keys it returns. The result uses the first matching element
+ * from a for each key and keeps the order of a.
  *
- * @returns The first element from a for each common key, in a's order.
- * @throws {TypeError} If makeKey is neither a function, null nor undefined.
+ * Values and keys are compared without type conversion. NaN equals NaN and
+ * 0 equals -0. Objects match only when they are the same object.
+ *
+ * @param a   The first array.
+ * @param b   The second array.
+ * @param makeKey   An optional function that returns a key for each element.
+ *
+ * @returns A new array of shared elements, in the order of a.
+ * @throws {TypeError} If a or b is not an array, or makeKey is neither a function,
+ *                    null nor undefined.
+ * @throws Errors from makeKey are passed to the caller unchanged.
  *
  * @example
  * ```ts
- * intersection([3, 2, 2, 1], [2, 3, 3]); // [3, 2]
+ * intersection([3, 2, 2, 1], [2, 3]); // [3, 2]
  * ```
  */
 export function intersection<T extends tT.IBasicType>(
@@ -38,24 +47,27 @@ export function intersection<T extends tT.IBasicType>(
 ): T[];
 
 /**
- * Return one element from a for each key present in both arrays.
+ * Return the elements shared by two arrays, without duplicates.
  *
- * Keys use SameValueZero equality: NaN equals NaN, signed zeros are equal,
- * and objects are compared by reference. The key generator must return a
- * stable key for equivalent elements. Callback exceptions propagate.
+ * Provide makeKey to compare the keys it returns, or pass null to compare
+ * the elements themselves. The result uses the first matching element from
+ * a for each key and keeps the order of a.
  *
- * @param a         The array supplying the result elements and their order.
- * @param b         The array supplying the keys to retain.
- * @param makeKey   A key generator for both arrays, or null to compare the
- *                  elements themselves, including object references.
+ * Values and keys are compared without type conversion. NaN equals NaN and
+ * 0 equals -0. Objects match only when they are the same object.
  *
- * @returns The first element from a for each common key, in a's order.
- * @throws {TypeError} If makeKey is neither a function, null nor undefined.
+ * @param a   The first array.
+ * @param b   The second array.
+ * @param makeKey   A key function, or null to compare the elements directly.
+ *
+ * @returns A new array of shared elements, in the order of a.
+ * @throws {TypeError} If a or b is not an array, or makeKey is neither a function,
+ *                    null nor undefined.
+ * @throws Errors from makeKey are passed to the caller unchanged.
  *
  * @example
  * ```ts
- * intersection([{ id: 1 }, { id: 1 }], [{ id: 1 }], user => user.id);
- * // [{ id: 1 }], using the first object from a.
+ * intersection([{ id: 1 }], [{ id: 1 }], user => user.id); // [{ id: 1 }]
  * ```
  */
 export function intersection<T>(
@@ -65,13 +77,21 @@ export function intersection<T>(
 ): T[];
 
 /**
- * Compute a unique intersection without modifying either input array.
+ * Return the elements shared by two arrays, without duplicates.
+ *
+ * The result keeps the first matching element from a for each value or key,
+ * in the same order as a. Neither input is changed.
  */
 export function intersection<T>(
     a: readonly T[],
     b: readonly T[],
     makeKey?: tT.IFunction<[value: T]> | null,
 ): T[] {
+
+    if (!Array.isArray(a) || !Array.isArray(b)) {
+
+        throw new TypeError('a and b must be arrays');
+    }
 
     if (
         makeKey !== undefined &&

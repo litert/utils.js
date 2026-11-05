@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- feat(pkg:array): added API `Array.intersection`.
+- feat(pkg:array): added API `Array.union`.
+- feat(pkg:array): added API `Array.diff`.
+- feat(pkg:array): added API `Array.equals`.
 - refactor(pkg:array): rewrite `Array.deduplicate` in function overloads
 - fix(pkg:array): added type validation for `Array.deduplicate`
 - feat(pkg:concurrent): added new class `ConcurrentRunner`.
