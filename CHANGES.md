@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- refactor(pkg:array): rewrite `Array.deduplicate` in function overloads
+- fix(pkg:array): added type validation for `Array.deduplicate`
 - feat(pkg:concurrent): added new class `ConcurrentRunner`.
 - feat(pkg:async): added new class `EventEmitter`.
 - feat(pkg:async): added `sleepUntil` to wait for an absolute millisecond

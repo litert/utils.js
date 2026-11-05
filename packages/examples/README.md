@@ -93,7 +93,7 @@ Deduplicate product records, split delivery batches, and build lookup dictionari
 
 | API | CommonJS source | ES module source | Supporting exports |
 | --- | --- | --- | --- |
-| `deduplicate` | [.ts](src/array/Function.Deduplicate.ts) | [.mts](src/array/Function.Deduplicate.mts) | `IDeduplicateFn` |
+| `deduplicate` | [.ts](src/array/Function.Deduplicate.ts) | [.mts](src/array/Function.Deduplicate.mts) | `IDeduplicateFn` (deprecated; use `typeof deduplicate`) |
 | `toChunks` | [.ts](src/array/Function.ToChunks.ts) | [.mts](src/array/Function.ToChunks.mts) | — |
 | `toDict` | [.ts](src/array/Function.ToDict.ts) | [.mts](src/array/Function.ToDict.mts) | — |
 

@@ -1,7 +1,8 @@
 /* eslint-disable */
 import * as NodeTest from 'node:test';
 import * as NodeAssert from 'node:assert';
-import { deduplicate } from './Deduplicate.js';
+import { deduplicate, type IDeduplicateFn } from './Deduplicate.js';
+import type { IDeduplicateFn as IRootDeduplicateFn } from '../index.js';
 
 NodeTest.describe('Module Array - Function Deduplicate', () => {
 
@@ -116,6 +117,107 @@ NodeTest.describe('Module Array - Function Deduplicate', () => {
         const result = deduplicate(input, (item) => `${item.x},${item.y}`);
 
         NodeAssert.deepStrictEqual(result, expected);
+    });
+
+    NodeTest.it('B-M-00009: Should retain the deprecated callable type and both overloads', () => {
+
+        const legacy: IDeduplicateFn = deduplicate;
+        const rootLegacy: IRootDeduplicateFn = legacy;
+        const current: typeof deduplicate = rootLegacy;
+        const basic: number[] = legacy(Object.freeze([1, 2, 1]));
+        const objects = Object.freeze([{ 'id': 1 }, { 'id': 1 }]);
+        const keyed: typeof objects[number][] = rootLegacy(objects, value => value.id);
+        const referenced: typeof objects[number][] = current([objects[0], objects[0]], null);
+
+        NodeAssert.deepStrictEqual(basic, [1, 2]);
+        NodeAssert.strictEqual(keyed.length, 1);
+        NodeAssert.strictEqual(keyed[0], objects[0]);
+        NodeAssert.deepStrictEqual(referenced, [objects[0]]);
+    });
+
+    // ─── Black-Box: Failure Flow ─────────────────────────
+
+    NodeTest.it('B-F-00001: Should propagate key-generator exceptions without wrapping them', () => {
+
+        const error = new Error('Cannot generate key');
+
+        NodeAssert.throws(() => deduplicate([1, 2], () => {
+
+            throw error;
+        }), cause => cause === error);
+    });
+
+    NodeTest.it('B-F-00002: [BUG] Should validate items before callbacks or empty-input handling', () => {
+
+        const invalidInputs: Array<[string, unknown]> = [
+            ['undefined', undefined],
+            ['null', null],
+            ['false', false],
+            ['zero', 0],
+            ['number', 1],
+            ['empty string', ''],
+            ['string', 'items'],
+            ['object', {}],
+            ['array-like object', { '0': 1, 'length': 1 }],
+            ['Set', new Set([1])],
+            ['typed array', new Uint8Array([1])]
+        ];
+        let calls = 0;
+        const makeKey = (): never => {
+
+            calls++;
+            throw new Error('Invalid items must not invoke makeKey');
+        };
+
+        for (const [label, input] of invalidInputs) {
+
+            for (const callback of [undefined, makeKey, {}]) {
+
+                NodeAssert.throws(() => deduplicate(input as never, callback as never), {
+                    'name': 'TypeError',
+                    'message': 'items must be an array'
+                }, `${label}: items validation must precede callback validation`);
+            }
+        }
+
+        NodeAssert.strictEqual(calls, 0);
+    });
+
+    NodeTest.it('B-F-00003: [BUG] Should reject invalid makeKey values even for empty arrays', () => {
+
+        const invalidCallbacks: Array<[string, unknown]> = [
+            ['false', false],
+            ['true', true],
+            ['zero', 0],
+            ['number', 1],
+            ['empty string', ''],
+            ['string', 'makeKey'],
+            ['object', {}],
+            ['array', []],
+            ['symbol', Symbol('makeKey')],
+            ['bigint', 1n]
+        ];
+
+        for (const [label, makeKey] of invalidCallbacks) {
+
+            for (const items of [[], [1]]) {
+
+                NodeAssert.throws(() => deduplicate(items, makeKey as never), {
+                    'name': 'TypeError',
+                    'message': 'makeKey must be a function, null or undefined'
+                }, `${label}: makeKey must be validated for items.length=${items.length}`);
+            }
+        }
+    });
+
+    NodeTest.it('B-M-00010: Should retain null and undefined key selection with real arrays', () => {
+
+        const shared = { 'id': 1 };
+
+        NodeAssert.deepStrictEqual(deduplicate([1, 1, 2], undefined), [1, 2]);
+        NodeAssert.deepStrictEqual(deduplicate([shared, shared], null), [shared]);
+        NodeAssert.deepStrictEqual(deduplicate([], undefined), []);
+        NodeAssert.deepStrictEqual(deduplicate([], null), []);
     });
 
     // ─── Black-Box: Edge Cases ───────────────────────────

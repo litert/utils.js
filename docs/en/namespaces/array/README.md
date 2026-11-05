@@ -35,6 +35,4 @@ LibArray.deduplicate(arr);
 
 | Function | Description |
 | --- | --- |
-| [`deduplicate`](./functions/deduplicate.md) | Deduplicates an array and returns a new array without duplicates. |
-| [`toChunks`](./functions/toChunks.md) | Splits an array into fixed-size chunks. |
-| [`toDict`](./functions/toDict.md) | Transforms an object array into a keyed dictionary. |
+| [`deduplicate`](./functions/deduplicate.md) | Remove duplicate elements from an array. |
