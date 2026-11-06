@@ -1,6 +1,4 @@
 import * as UtilAsync from '@litert/utils-async';
-import { EventEmitter } from '@litert/utils-async/class/EventEmitter';
-import * as LibUtils from '@litert/utils';
 
 interface IPaymentEvents {
 
@@ -22,7 +20,7 @@ interface IImportEvents {
  * @event completed Reports the count after all rows have been imported.
  * @event error Reports an invalid row. Callers must register an error listener.
  */
-class NameImporter extends EventEmitter<IImportEvents> {
+class NameImporter extends UtilAsync.EventEmitter<IImportEvents> {
 
     /**
      * Imports names in order, stopping at the first empty row.
@@ -127,7 +125,7 @@ function handleSynchronousErrors(): void {
 
     console.log('\n3. Error events and thrown listener exceptions');
 
-    const payments = new LibUtils.Async.EventEmitter<IPaymentEvents>();
+    const payments = new UtilAsync.EventEmitter<IPaymentEvents>();
 
     payments.on('error', error => {
 

@@ -1,15 +1,13 @@
 import * as UtilConcurrent from '@litert/concurrent';
-import { LeakyBucketRateLimiterManager } from '@litert/concurrent/class/LeakyBucketRateLimiterManager';
-import * as LibUtils from '@litert/utils';
 
-async function paceClients(managerCtor: typeof LeakyBucketRateLimiterManager): Promise<void> {
+async function paceClients(): Promise<void> {
 
     const options: UtilConcurrent.ILeakyBucketRateLimiterManagerOptions = {
         'capacity': 3,
         'leakIntervalMs': 5,
         'cleanDelayMs': 0,
     };
-    const manager: UtilConcurrent.IAsyncRateLimiterManager = new managerCtor(options);
+    const manager: UtilConcurrent.IAsyncRateLimiterManager = new UtilConcurrent.LeakyBucketRateLimiterManager(options);
     console.log(await Promise.all([
         manager.call('client-a', () => 'First A message'),
         manager.call('client-a', () => 'Second A message'),
@@ -22,9 +20,8 @@ async function paceClients(managerCtor: typeof LeakyBucketRateLimiterManager): P
 
 async function main(): Promise<void> {
 
-    await paceClients(UtilConcurrent.LeakyBucketRateLimiterManager);
-    await paceClients(LeakyBucketRateLimiterManager);
-    await paceClients(LibUtils.Concurrent.LeakyBucketRateLimiterManager);
+    await paceClients();
+
 }
 
 main().catch((error: unknown) => {

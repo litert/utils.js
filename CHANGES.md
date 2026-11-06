@@ -3,6 +3,8 @@
 ## Unreleased
 
 - fix(pkg:object): corrected deep merge inferring types
+- refactor(examples): simplified usage examples.
+- test: added type-specs for all public APIs
 - feat(pkg:array): added API `Array.intersection`.
 - feat(pkg:array): added API `Array.union`.
 - feat(pkg:array): added API `Array.diff`.

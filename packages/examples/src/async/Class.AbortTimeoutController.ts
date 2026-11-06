@@ -1,34 +1,25 @@
 import * as UtilAsync from '@litert/utils-async';
-import { AbortTimeoutController } from '@litert/utils-async/class/AbortTimeoutController';
-import * as LibUtils from '@litert/utils';
 
 async function main(): Promise<void> {
 
-    for (const controllerCtor of [
-        UtilAsync.AbortTimeoutController,
-        AbortTimeoutController,
-        LibUtils.Async.AbortTimeoutController,
-    ]) {
+    const controller = new UtilAsync.AbortTimeoutController(5);
 
-        const controller = new controllerCtor(5);
+    try {
 
-        try {
+        await UtilAsync.sleep(100, controller.signal);
+    }
+    catch (error) {
 
-            await UtilAsync.sleep(100, controller.signal);
+        if (!UtilAsync.E_ABORTED.isAbortedError(error)) {
+
+            throw error;
         }
-        catch (error) {
 
-            if (!UtilAsync.E_ABORTED.isAbortedError(error)) {
+        console.log('Work cancelled by its deadline:', controller.signal.aborted);
+    }
+    finally {
 
-                throw error;
-            }
-
-            console.log('Work cancelled by its deadline:', controller.signal.aborted);
-        }
-        finally {
-
-            controller.destroy();
-        }
+        controller.destroy();
     }
 }
 

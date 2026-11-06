@@ -1,8 +1,6 @@
 import * as UtilAsync from '@litert/utils-async';
-import { autoRetry } from '@litert/utils-async/functions/AutoRetry';
-import * as LibUtils from '@litert/utils';
 
-async function fetchWithRetry(retry: typeof autoRetry): Promise<void> {
+async function fetchWithRetry(): Promise<void> {
 
     const beforeRetry: UtilAsync.IBeforeRetryCallback = (context: UtilAsync.IRetryContext) => {
 
@@ -21,14 +19,12 @@ async function fetchWithRetry(retry: typeof autoRetry): Promise<void> {
             return 'Fetched inventory';
         },
     };
-    console.log(await retry(options));
+    console.log(await UtilAsync.autoRetry(options));
 }
 
 async function main(): Promise<void> {
 
-    await fetchWithRetry(UtilAsync.autoRetry);
-    await fetchWithRetry(autoRetry);
-    await fetchWithRetry(LibUtils.Async.autoRetry);
+    await fetchWithRetry();
 
     // The default callback waits with exponential backoff and supports cancellation.
     const controller = new AbortController();

@@ -1,10 +1,9 @@
+import * as UtilAsync from '@litert/utils-async';
 import * as UtilConcurrent from '@litert/concurrent';
-import { DebounceController } from '@litert/concurrent/class/DebounceController';
-import * as LibUtils from '@litert/utils';
 
-async function saveLatestDraft(controllerCtor: typeof DebounceController): Promise<void> {
+async function saveLatestDraft(): Promise<void> {
 
-    const saved = new LibUtils.Async.PromiseController<void>(1000);
+    const saved = new UtilAsync.PromiseController<void>(1000);
     let draft = 'H';
     const save: UtilConcurrent.IDebouncingFunction = () => {
 
@@ -15,7 +14,7 @@ async function saveLatestDraft(controllerCtor: typeof DebounceController): Promi
         'delayMs': 5,
         'maxDelayMs': 20,
     };
-    const controller = new controllerCtor(options);
+    const controller = new UtilConcurrent.DebounceController(options);
     controller.on('error', (error: UtilConcurrent.IDebounceControllerEvents['error'][0]) => {
 
         saved.reject(error);
@@ -27,6 +26,7 @@ async function saveLatestDraft(controllerCtor: typeof DebounceController): Promi
         controller.schedule();
         draft = 'Hello';
         controller.schedule();
+
         await saved.promise;
     }
     finally {
@@ -37,9 +37,8 @@ async function saveLatestDraft(controllerCtor: typeof DebounceController): Promi
 
 async function main(): Promise<void> {
 
-    await saveLatestDraft(UtilConcurrent.DebounceController);
-    await saveLatestDraft(DebounceController);
-    await saveLatestDraft(LibUtils.Concurrent.DebounceController);
+    await saveLatestDraft();
+
 }
 
 main().catch((error: unknown) => {

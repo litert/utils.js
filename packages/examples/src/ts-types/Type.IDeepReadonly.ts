@@ -1,5 +1,4 @@
 import type * as UtilTypes from '@litert/utils-ts-types';
-import type * as LibUtils from '@litert/utils';
 
 interface IApplicationConfig {
     server: {
@@ -15,7 +14,7 @@ const snapshot: UtilTypes.IDeepReadonly<IApplicationConfig> = {
     'features': ['catalog', 'checkout'],
 };
 
-function describeConfig(config: LibUtils.IDeepReadonly<IApplicationConfig>): void {
+function describeConfig(config: UtilTypes.IDeepReadonly<IApplicationConfig>): void {
 
     console.log('Server:', `${config.server.host}:${config.server.port}`);
     console.log('Features:', config.features.join(', '));

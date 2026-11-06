@@ -3,8 +3,6 @@
  */
 
 import * as UtilString from '@litert/utils-string';
-import { UnitParser } from '@litert/utils-string/class/UnitParser';
-import * as LibUtils from '@litert/utils';
 
 const megabyteUnit: UtilString.IUnitInfo = {
     'name': 'MB',
@@ -15,12 +13,11 @@ const options: UtilString.IUnitParserOptions = {
     'units': ['B', 'KB', megabyteUnit],
     'maxDecimalPlaces': 2,
 };
-const packageParser = new UtilString.UnitParser(options);
-const subpathParser = new UnitParser(options);
-const bundleParser = new LibUtils.String.UnitParser(options);
-const uploadLimit: UtilString.IUnitParserResult | null = packageParser.parse('1.5megabytes');
+const parser = new UtilString.UnitParser(options);
 
-console.log('Package upload limit:', uploadLimit);
-console.log('Subpath upload limit:', subpathParser.parse('512kb'));
-console.log('Bundle upload limit:', bundleParser.parse('20MB'));
-console.log('Unsupported unit:', packageParser.parse('2GB'));
+const uploadLimit: UtilString.IUnitParserResult | null = parser.parse('1.5megabytes');
+
+console.log('Upload limit:', uploadLimit);
+console.log('Upload limit:', parser.parse('512kb'));
+console.log('Upload limit:', parser.parse('20MB'));
+console.log('Unsupported unit:', parser.parse('2GB'));

@@ -1,0 +1,27 @@
+{
+  "name": "@litert/utils-type-specs-bundle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Compile-only public type contracts for @litert/utils.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@litert/utils": "-",
+    "@litert/utils-test": "-",
+    "@litert/utils-number": "-",
+    "@litert/utils-ts-types": "-",
+    "@litert/utils-object": "-",
+    "@litert/concurrent": "-",
+    "@litert/utils-string": "-",
+    "@litert/utils-async": "-",
+    "@litert/utils-network": "-",
+    "@litert/utils-array": "-",
+    "@litert/utils-flow-control": "-"
+  },
+  "devDependencies": {},
+  "peerDependencies": {},
+  "ottoia:alias": "type-specs.bundle"
+}

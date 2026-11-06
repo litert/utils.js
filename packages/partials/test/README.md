@@ -56,6 +56,27 @@ Include every timer API your code-under-test actually uses in the `apis` array
 
 ## APIs
 
+### Compile-time type assertions
+
+Use `expectType<TExpected>(actual)` to check assignability and
+`expectExactType<TExpected, TActual>()` to check exact types. Both functions
+return `void` and perform no runtime validation.
+
+```ts
+import { expectType, expectExactType } from '@litert/utils-test';
+
+const result = Promise.resolve(42);
+expectType<Promise<number>>(result);
+expectExactType<Promise<number>, typeof result>();
+```
+
+Supply expected types explicitly and save API results before checking them.
+Assignability accepts narrower values and can accept `any` or `never`; use the
+exact assertion when those distinctions matter.
+
+- [`expectType` reference](https://litert.org/projects/utils.js/en/api/namespaces/test/functions/expectType)
+- [`expectExactType` reference](https://litert.org/projects/utils.js/en/api/namespaces/test/functions/expectExactType)
+
 ### Function `autoTick`
 
 Advances all pending mocked timers at once on every event loop tick until the given promise

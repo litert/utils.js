@@ -1,10 +1,7 @@
 /**
  * Merge contact imports while keeping the first record for each contact ID.
  */
-import * as NodeAssert from 'node:assert/strict';
 import * as UtilArray from '@litert/utils-array';
-import { union } from '@litert/utils-array/functions/Union';
-import * as LibUtils from '@litert/utils';
 
 interface IContact {
     id: number;
@@ -21,18 +18,10 @@ const imported: IContact[] = [
     { 'id': 3, 'name': 'Cara' },
     { 'id': 3, 'name': 'Cara (duplicate)' },
 ];
-const expected = [contacts[0], contacts[1], imported[1]];
 
-const fromRoot = UtilArray.union(contacts, imported, contact => contact.id);
-const fromSubpath = union(contacts, imported, contact => contact.id);
-const fromBundle = LibUtils.Array.union(contacts, imported, contact => contact.id);
-NodeAssert.deepStrictEqual(fromRoot, expected);
-NodeAssert.deepStrictEqual(fromSubpath, expected);
-NodeAssert.deepStrictEqual(fromBundle, expected);
-NodeAssert.strictEqual(fromRoot[2], imported[1]);
+const mergedContacts = UtilArray.union(contacts, imported, contact => contact.id);
 
 // Existing records take priority; new IDs follow in import order.
-console.log('Merged contacts from package root:', fromRoot);
-console.log('Merged contacts from subpath:', fromSubpath);
-console.log('Merged contacts from bundle:', fromBundle);
-console.log('Unique mailing labels:', union(['home', 'home'], ['work', 'home']));
+console.log('Merged contacts:', mergedContacts);
+
+console.log('Unique mailing labels:', UtilArray.union(['home', 'home'], ['work', 'home']));

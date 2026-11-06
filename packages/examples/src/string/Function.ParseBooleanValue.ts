@@ -3,8 +3,6 @@
  */
 
 import * as UtilString from '@litert/utils-string';
-import { parseBooleanValue } from '@litert/utils-string/functions/ParseBooleanValue';
-import * as LibUtils from '@litert/utils';
 
 const options: UtilString.IParseBooleanValueOptions = {
     'mappings': {
@@ -15,9 +13,9 @@ const options: UtilString.IParseBooleanValueOptions = {
     'defaultValue': false,
 };
 
-console.log('Package:', UtilString.parseBooleanValue('ENABLED', options));
-console.log('Subpath:', parseBooleanValue('launch', options));
-console.log('Bundle:', LibUtils.String.parseBooleanValue('pause', options));
-console.log('Unknown fallback:', parseBooleanValue('pending', options));
-console.log('Unknown without fallback:', parseBooleanValue('pending'));
-console.log('Case-sensitive:', parseBooleanValue('YES', { 'caseSensitive': true }));
+console.log('Result:', UtilString.parseBooleanValue('ENABLED', options));
+console.log('Result:', UtilString.parseBooleanValue('launch', options));
+console.log('Result:', UtilString.parseBooleanValue('pause', options));
+console.log('Unknown fallback:', UtilString.parseBooleanValue('pending', options));
+console.log('Unknown without fallback:', UtilString.parseBooleanValue('pending'));
+console.log('Case-sensitive:', UtilString.parseBooleanValue('YES', { 'caseSensitive': true }));

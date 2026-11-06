@@ -3,8 +3,6 @@
  */
 
 import * as UtilObject from '@litert/utils-object';
-import { copyProperties } from '@litert/utils-object/functions/CopyProperties';
-import * as LibUtils from '@litert/utils';
 
 const account = {
     'displayName': 'Sample account',
@@ -16,13 +14,8 @@ const form = {
     'timezone': 'Asia/Shanghai',
     'role': 'administrator',
 };
-const packageAccount = { ...account };
-const subpathAccount = { ...account };
-const bundleAccount = { ...account };
+const updatedAccount = { ...account };
 
-UtilObject.copyProperties(packageAccount, form, ['displayName', 'timezone']);
-copyProperties(subpathAccount, form, ['displayName', 'timezone']);
-LibUtils.Object.copyProperties(bundleAccount, form, ['displayName', 'timezone']);
-console.log('Package:', packageAccount);
-console.log('Subpath:', subpathAccount);
-console.log('Bundle:', bundleAccount);
+UtilObject.copyProperties(updatedAccount, form, ['displayName', 'timezone']);
+
+console.log('Result:', updatedAccount);

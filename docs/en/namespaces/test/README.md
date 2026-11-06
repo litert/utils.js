@@ -2,7 +2,7 @@
 
 Package: `@litert/utils-test`
 
-Test helper utilities for the Node.js built-in test runner (`node:test`). Provides functions that automatically advance mocked timers so that timer-dependent async tests complete instantly without real delays, and a helper to temporarily override environment variables.
+Test helper utilities for the Node.js built-in test runner (`node:test`) and TypeScript contracts. Provides mocked timer helpers, temporary environment settings, and compile-time assertions for assignability and exact types.
 
 ## Install
 
@@ -38,3 +38,5 @@ await LibTest.autoTick(myTimerTask);
 | [`autoTick`](./functions/autoTick.md) | Advances mocked timers via `runAll()` on every event loop tick until the task settles. |
 | [`autoTickMs`](./functions/autoTickMs.md) | Advances the mocked clock by a fixed interval (`tickMs`) per event loop tick until the task settles. |
 | [`withEnv`](./functions/withEnv.md) | Temporarily sets environment variables for the duration of a callback and restores them afterward. |
+| [`expectType`](./functions/expectType.md) | Checks assignability to an explicitly supplied expected type during compilation. |
+| [`expectExactType`](./functions/expectExactType.md) | Checks exact agreement between explicitly supplied expected and actual types during compilation. |

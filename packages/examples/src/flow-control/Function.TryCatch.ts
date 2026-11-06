@@ -1,6 +1,4 @@
 import * as UtilFlowControl from '@litert/utils-flow-control';
-import { tryCatch } from '@litert/utils-flow-control/functions/TryCatch';
-import * as LibUtils from '@litert/utils';
 
 interface ISettings {
     theme: string;
@@ -19,13 +17,13 @@ async function main(): Promise<void> {
     };
     const settings: UtilFlowControl.ITryCatchResult<ISettings, ISettings, void> = UtilFlowControl.tryCatch(options);
     console.log('Settings:', settings);
-    console.log('Malformed settings:', tryCatch({
+    console.log('Malformed settings:', UtilFlowControl.tryCatch({
         'try': () => JSON.parse('invalid JSON') as ISettings,
         'catch': () => ({ 'theme': 'light' }),
     }));
 
     // Await the expression when its operation returns a promise.
-    const cachedTheme = await LibUtils.tryCatch({
+    const cachedTheme = await UtilFlowControl.tryCatch({
         'try': (): Promise<string> => Promise.resolve(settings.theme),
         'catch': (): string => 'light',
     });

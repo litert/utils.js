@@ -3,14 +3,12 @@
  */
 
 import * as UtilString from '@litert/utils-string';
-import { isLowerKebabCase } from '@litert/utils-string/functions/NameCase';
-import * as LibUtils from '@litert/utils';
 
 const proposedName = 'retry-button-v2';
 
-console.log('Package:', UtilString.isLowerKebabCase(proposedName)); // true
-console.log('Subpath:', isLowerKebabCase(proposedName)); // true
-console.log('Bundle:', LibUtils.String.isLowerKebabCase(proposedName)); // true
-console.log('Wrong case:', isLowerKebabCase('Retry-Button-V2')); // false
-console.log('Wrong separator:', isLowerKebabCase('retry_button_v2')); // false
-console.log('Empty segment:', isLowerKebabCase('retry--button')); // false
+console.log('Result:', UtilString.isLowerKebabCase(proposedName)); // true
+// true
+// true
+console.log('Wrong case:', UtilString.isLowerKebabCase('Retry-Button-V2')); // false
+console.log('Wrong separator:', UtilString.isLowerKebabCase('retry_button_v2')); // false
+console.log('Empty segment:', UtilString.isLowerKebabCase('retry--button')); // false

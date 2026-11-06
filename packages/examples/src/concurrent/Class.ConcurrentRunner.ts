@@ -1,20 +1,19 @@
+import * as UtilAsync from '@litert/utils-async';
 import * as UtilConcurrent from '@litert/concurrent';
-import { ConcurrentRunner } from '@litert/concurrent/class/ConcurrentRunner';
-import * as LibUtils from '@litert/utils';
 
-async function processBatch(runnerCtor: typeof ConcurrentRunner): Promise<void> {
+async function processBatch(): Promise<void> {
 
     const options: UtilConcurrent.IConcurrentRunnerOptions = {
         'concurrency': 2,
         'defaultWaitTimeoutMs': 1000,
         'waitQueueDepth': 2,
     };
-    const runner = new runnerCtor(options);
+    const runner = new UtilConcurrent.ConcurrentRunner(options);
     const jobs = [1, 2, 3, 4].map((jobId): Promise<string> => {
 
         const task: UtilConcurrent.IConcurrentTask<string> = async (ctx): Promise<string> => {
 
-            await LibUtils.Async.sleep(5, ctx.signal);
+            await UtilAsync.sleep(5, ctx.signal);
             return `Job ${jobId} completed`;
         };
         return runner.run(task);
@@ -29,21 +28,21 @@ async function processBatch(runnerCtor: typeof ConcurrentRunner): Promise<void> 
     console.log('Batch results:', await Promise.all(jobs));
     console.log('Running and pending tasks after batch:', runner.runningTasks, runner.pendingTasks);
 
-    const single = new runnerCtor({
+    const single = new UtilConcurrent.ConcurrentRunner({
         'concurrency': 1,
-        'defaultWaitTimeoutMs': ConcurrentRunner.NO_WAIT_TIMEOUT,
+        'defaultWaitTimeoutMs': UtilConcurrent.ConcurrentRunner.NO_WAIT_TIMEOUT,
         'waitQueueDepth': 1,
     });
     const active = single.run(async (): Promise<void> => {
 
-        await LibUtils.Async.sleep(10);
+        await UtilAsync.sleep(10);
     });
     try {
 
         await single.run((): Promise<void> => {
 
             return Promise.reject(new Error('A no-wait task must not start while full.'));
-        }, { 'waitTimeoutMs': ConcurrentRunner.REJECT_ON_FULL });
+        }, { 'waitTimeoutMs': UtilConcurrent.ConcurrentRunner.REJECT_ON_FULL });
         throw new Error('Expected the concurrency limit to reject this task.');
     }
     catch (error) {
@@ -58,7 +57,7 @@ async function processBatch(runnerCtor: typeof ConcurrentRunner): Promise<void> 
     const controller = new AbortController();
     const runOptions: UtilConcurrent.IConcurrentRunOptions = {
         'signal': controller.signal,
-        'waitTimeoutMs': ConcurrentRunner.NO_WAIT_TIMEOUT,
+        'waitTimeoutMs': UtilConcurrent.ConcurrentRunner.NO_WAIT_TIMEOUT,
     };
     const waiting = single.run((): Promise<void> => {
 
@@ -73,7 +72,7 @@ async function processBatch(runnerCtor: typeof ConcurrentRunner): Promise<void> 
     }
     catch (error) {
 
-        if (!(error instanceof LibUtils.Async.E_ABORTED)) {
+        if (!(error instanceof UtilAsync.E_ABORTED)) {
 
             throw error;
         }
@@ -84,7 +83,7 @@ async function processBatch(runnerCtor: typeof ConcurrentRunner): Promise<void> 
         await active;
     }
 
-    const started = new LibUtils.Async.PromiseController<void>(1000);
+    const started = new UtilAsync.PromiseController<void>(1000);
     const runningController = new AbortController();
     let cleanedUp = false;
     const running = single.run(async (ctx: UtilConcurrent.IConcurrentRunnerTaskContext): Promise<void> => {
@@ -92,11 +91,11 @@ async function processBatch(runnerCtor: typeof ConcurrentRunner): Promise<void> 
         started.resolve();
         try {
 
-            await LibUtils.Async.sleep(1000, ctx.signal);
+            await UtilAsync.sleep(1000, ctx.signal);
         }
         finally {
 
-            await LibUtils.Async.sleep(5);
+            await UtilAsync.sleep(5);
             cleanedUp = true;
         }
     }, { 'signal': runningController.signal });
@@ -119,7 +118,7 @@ async function processBatch(runnerCtor: typeof ConcurrentRunner): Promise<void> 
     }
     catch (error) {
 
-        if (!(error instanceof LibUtils.Async.E_ABORTED)) {
+        if (!(error instanceof UtilAsync.E_ABORTED)) {
 
             throw error;
         }
@@ -131,11 +130,11 @@ async function processBatch(runnerCtor: typeof ConcurrentRunner): Promise<void> 
 async function main(): Promise<void> {
 
     if (
-        !Number.isNaN(ConcurrentRunner.REJECT_ON_FULL) ||
         !Number.isNaN(UtilConcurrent.ConcurrentRunner.REJECT_ON_FULL) ||
-        !Number.isNaN(LibUtils.Concurrent.ConcurrentRunner.REJECT_ON_FULL) ||
-        ConcurrentRunner.NO_WAIT_TIMEOUT !== Infinity ||
-        ConcurrentRunner.UNLIMITED_QUEUE_DEPTH !== Infinity
+        !Number.isNaN(UtilConcurrent.ConcurrentRunner.REJECT_ON_FULL) ||
+        !Number.isNaN(UtilConcurrent.ConcurrentRunner.REJECT_ON_FULL) ||
+        UtilConcurrent.ConcurrentRunner.NO_WAIT_TIMEOUT !== Infinity ||
+        UtilConcurrent.ConcurrentRunner.UNLIMITED_QUEUE_DEPTH !== Infinity
     ) {
 
         throw new Error('The public entry points must expose the runner constants.');
@@ -143,7 +142,7 @@ async function main(): Promise<void> {
 
     try {
 
-        new ConcurrentRunner({ 'concurrency': 0 });
+        new UtilConcurrent.ConcurrentRunner({ 'concurrency': 0 });
         throw new Error('Expected invalid concurrency to be rejected.');
     }
     catch (error) {
@@ -155,9 +154,8 @@ async function main(): Promise<void> {
         console.log('Invalid concurrency rejected.');
     }
 
-    await processBatch(UtilConcurrent.ConcurrentRunner);
-    await processBatch(ConcurrentRunner);
-    await processBatch(LibUtils.Concurrent.ConcurrentRunner);
+    await processBatch();
+
 }
 
 main().catch((error: unknown) => {

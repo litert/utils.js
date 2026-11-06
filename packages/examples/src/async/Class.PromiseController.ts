@@ -1,11 +1,9 @@
 import * as UtilAsync from '@litert/utils-async';
-import { PromiseController } from '@litert/utils-async/class/PromiseController';
-import * as LibUtils from '@litert/utils';
 
-async function showCallbackBridge(controllerCtor: typeof PromiseController): Promise<void> {
+async function showCallbackBridge(): Promise<void> {
 
     // Use Promise.withResolvers() when a timeout is unnecessary.
-    const request = new controllerCtor<string, Error>(100);
+    const request = new UtilAsync.PromiseController<string, Error>(100);
     const resolve: UtilAsync.IPromiseResolver<string> = request.resolve;
     const reject: UtilAsync.IPromiseRejecter<Error> = request.reject;
     const handleReply = (error: Error | null, reply: string): void => {
@@ -21,7 +19,7 @@ async function showCallbackBridge(controllerCtor: typeof PromiseController): Pro
     handleReply(null, 'Reply received');
     console.log(await request.promise);
 
-    const expired = new controllerCtor<string>(1);
+    const expired = new UtilAsync.PromiseController<string>(1);
 
     try {
 
@@ -40,9 +38,8 @@ async function showCallbackBridge(controllerCtor: typeof PromiseController): Pro
 
 async function main(): Promise<void> {
 
-    await showCallbackBridge(UtilAsync.PromiseController);
-    await showCallbackBridge(PromiseController);
-    await showCallbackBridge(LibUtils.Async.PromiseController);
+    await showCallbackBridge();
+
 }
 
 main().catch((error: unknown) => {

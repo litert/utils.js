@@ -1,6 +1,4 @@
-import { once, E_ABORTED } from '@litert/utils-async';
-import { EventEmitter } from '@litert/utils-async/class/EventEmitter';
-import * as LibUtils from '@litert/utils';
+import * as UtilAsync from '@litert/utils-async';
 
 interface IExportEvents {
 
@@ -20,7 +18,7 @@ async function waitForAnExport(): Promise<void> {
 
     console.log('\n1. Await a typed completion tuple');
 
-    const exporter = new EventEmitter<IExportEvents>();
+    const exporter = new UtilAsync.EventEmitter<IExportEvents>();
 
     // Ordinary subscriptions are useful for repeated progress updates.
     exporter.on('progress', (exportedCount, totalCount) => {
@@ -30,7 +28,7 @@ async function waitForAnExport(): Promise<void> {
 
     // Create the wait BEFORE starting work: events are not buffered or replayed.
     // The signal bounds this wait if the producer never completes.
-    const completion = once(exporter, 'completed', {
+    const completion = UtilAsync.once(exporter, 'completed', {
         'signal': AbortSignal.timeout(1000),
     });
 
@@ -60,12 +58,12 @@ async function waitForServiceStartup(): Promise<void> {
 
     console.log('\n2. Register all waits before starting the producer');
 
-    const service = new LibUtils.Async.EventEmitter<IStartupEvents>();
+    const service = new UtilAsync.EventEmitter<IStartupEvents>();
     const options = { 'signal': AbortSignal.timeout(1000) };
 
-    // Named once and static EventEmitter.once have the same waiting behavior.
-    const connected = LibUtils.Async.once(service, 'connected', options);
-    const ready = LibUtils.Async.EventEmitter.once(service, 'ready', options);
+    // Named once and static UtilAsync.EventEmitter.once have the same waiting behavior.
+    const connected = UtilAsync.once(service, 'connected', options);
+    const ready = UtilAsync.EventEmitter.once(service, 'ready', options);
 
     queueMicrotask(() => {
 
@@ -82,8 +80,8 @@ async function handleAnExportFailure(): Promise<void> {
 
     console.log('\n3. An emitter error rejects the pending wait');
 
-    const exporter = new EventEmitter<IExportEvents>();
-    const completion = once(exporter, 'completed', {
+    const exporter = new UtilAsync.EventEmitter<IExportEvents>();
+    const completion = UtilAsync.once(exporter, 'completed', {
         'signal': AbortSignal.timeout(1000),
     });
     const failure = new Error('The report source is unavailable.');
@@ -114,9 +112,9 @@ async function cancelAnExportWait(): Promise<void> {
 
     console.log('\n4. Cancel a wait with options.signal');
 
-    const exporter = new EventEmitter<IExportEvents>();
+    const exporter = new UtilAsync.EventEmitter<IExportEvents>();
     const controller = new AbortController();
-    const completion = once(exporter, 'completed', { 'signal': controller.signal });
+    const completion = UtilAsync.once(exporter, 'completed', { 'signal': controller.signal });
 
     // Cancelling the wait removes its subscriptions. It does not stop the producer:
     // pass a signal to the producer separately if the operation also needs cancellation.
@@ -128,7 +126,7 @@ async function cancelAnExportWait(): Promise<void> {
     }
     catch (error) {
 
-        if (!(error instanceof E_ABORTED)) {
+        if (!(error instanceof UtilAsync.E_ABORTED)) {
 
             throw error;
         }
@@ -143,7 +141,7 @@ async function waitForWebEvents(): Promise<void> {
     console.log('\n5. EventTarget and AbortSignal can also be event sources');
 
     const form = new EventTarget();
-    const submitted = once(form, 'submit', {
+    const submitted = UtilAsync.once(form, 'submit', {
         'signal': AbortSignal.timeout(1000),
     });
 
@@ -158,8 +156,8 @@ async function waitForWebEvents(): Promise<void> {
     const operation = new AbortController();
 
     // Here the signal is the SOURCE. Its abort event resolves the wait normally.
-    // This differs from options.signal above, which rejects a wait with E_ABORTED.
-    const aborted = once(operation.signal, 'abort', {
+    // This differs from options.signal above, which rejects a wait with UtilAsync.E_ABORTED.
+    const aborted = UtilAsync.once(operation.signal, 'abort', {
         'signal': AbortSignal.timeout(1000),
     });
 

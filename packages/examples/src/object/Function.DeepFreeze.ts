@@ -3,17 +3,13 @@
  */
 
 import * as UtilObject from '@litert/utils-object';
-import { deepFreeze } from '@litert/utils-object/functions/DeepFreeze';
-import * as LibUtils from '@litert/utils';
 
 const settings = {
     'theme': { 'name': 'light' },
     'features': ['search', 'export'],
 };
-const packageSettings = UtilObject.deepFreeze(structuredClone(settings));
-const subpathSettings = deepFreeze(structuredClone(settings));
-const bundleSettings = LibUtils.Object.deepFreeze(structuredClone(settings));
+const frozenSettings = UtilObject.deepFreeze(structuredClone(settings));
 
-console.log('Package:', packageSettings.theme.name, Object.isFrozen(packageSettings.theme));
-console.log('Subpath:', subpathSettings.features, Object.isFrozen(subpathSettings.features));
-console.log('Bundle:', bundleSettings, Object.isFrozen(bundleSettings));
+console.log('Result:', frozenSettings.theme.name, Object.isFrozen(frozenSettings.theme));
+console.log('Result:', frozenSettings.features, Object.isFrozen(frozenSettings.features));
+console.log('Result:', frozenSettings, Object.isFrozen(frozenSettings));

@@ -11,8 +11,10 @@ const libraries = NodeFs.readdirSync(sourceRoot, { withFileTypes: true })
     .sort();
 const requestedLibrary = process.argv[2];
 
-if (process.argv.length > 3
-    || (requestedLibrary && !libraries.includes(requestedLibrary))) {
+if (
+    process.argv.length > 3 ||
+    (requestedLibrary && !libraries.includes(requestedLibrary))
+) {
 
     console.error(`Usage: node scripts/Run.mjs [${libraries.join('|')}]`);
     process.exitCode = 1;
@@ -26,63 +28,47 @@ if (process.argv.length > 3
 
         const sourceDirectory = NodePath.join(sourceRoot, library);
         const sourceFiles = NodeFs.readdirSync(sourceDirectory).sort();
-        const commonJsFiles = sourceFiles.filter(name => name.endsWith('.ts'));
-        const moduleFiles = sourceFiles.filter(name => name.endsWith('.mts'));
+        const examples = sourceFiles.filter(name => name.endsWith('.ts'));
 
-        if (!commonJsFiles.length || commonJsFiles.length !== moduleFiles.length
-            || commonJsFiles.some(name => !moduleFiles.includes(name.replace(/\.ts$/, '.mts')))) {
+        for (const sourceFile of examples) {
 
-            console.error(`${library}: every example needs a .ts/.mts pair.`);
-            failures++;
-            continue;
-        }
+            const outputFile = NodePath.join(
+                packageRoot,
+                'app',
+                library,
+                sourceFile.replace(/\.ts$/, '.js'),
+            );
+            const label = `${library}/${NodePath.basename(outputFile)}`;
 
-        for (const sourceFile of commonJsFiles) {
+            if (!NodeFs.existsSync(outputFile)) {
 
-            for (const extension of ['.js', '.mjs']) {
+                console.error(`${label}: missing build output; run npm run build.`);
+                failures++;
+                continue;
+            }
 
-                const outputFile = NodePath.join(
-                    packageRoot, 'app', library, sourceFile.replace(/\.ts$/, extension),
-                );
-                const label = `${library}/${NodePath.basename(outputFile)}`;
+            const args = ['--enable-source-maps'];
 
-                if (!NodeFs.existsSync(outputFile)) {
+            if (library === 'test') {
 
-                    console.error(`${label}: missing build output; run npm run build.`);
-                    failures++;
-                    continue;
-                }
+                args.push('--test', '--test-reporter=spec');
+            }
 
-                const args = ['--enable-source-maps'];
+            args.push(outputFile);
+            console.log(`\n=== ${label} ===`);
+            const child = NodeChildProcess.spawnSync(process.execPath, args, {
+                cwd: packageRoot,
+                stdio: 'inherit',
+                timeout: 30_000,
+            });
+            executed++;
 
-                // Node 22.6 needs this flag to require the ESM utility packages
-                // from the compiled CommonJS examples.
-                if (extension === '.js') {
+            if (child.error || child.status !== 0) {
 
-                    args.push('--experimental-require-module');
-                }
-
-                if (library === 'test') {
-
-                    args.push('--test', '--test-reporter=spec');
-                }
-
-                args.push(outputFile);
-                console.log(`\n=== ${label} ===`);
-                const child = NodeChildProcess.spawnSync(process.execPath, args, {
-                    cwd: packageRoot,
-                    stdio: 'inherit',
-                    timeout: 30_000,
-                });
-                executed++;
-
-                if (child.error || child.status !== 0) {
-
-                    const reason = child.error?.message
-                        ?? `exit ${child.status}, signal ${child.signal}`;
-                    console.error(`${label}: ${reason}`);
-                    failures++;
-                }
+                const reason = child.error?.message
+                    ?? `exit ${child.status}, signal ${child.signal}`;
+                console.error(`${label}: ${reason}`);
+                failures++;
             }
         }
     }

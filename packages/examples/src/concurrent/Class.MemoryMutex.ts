@@ -1,11 +1,9 @@
 import * as UtilConcurrent from '@litert/concurrent';
-import { MemoryMutex } from '@litert/concurrent/class/MemoryMutex';
-import * as LibUtils from '@litert/utils';
 
-function protectSharedCache(mutexCtor: typeof MemoryMutex): void {
+function protectSharedCache(): void {
 
     const options: UtilConcurrent.IMemoryMutexOptions = { 'reentrant': false };
-    const writer = new mutexCtor(options);
+    const writer = new UtilConcurrent.MemoryMutex(options);
     const competingWriter = writer.share();
     const cache = new Map<string, string>();
 
@@ -37,6 +35,4 @@ function protectSharedCache(mutexCtor: typeof MemoryMutex): void {
     console.log('Cache after lock release:', cache.get('status'));
 }
 
-protectSharedCache(UtilConcurrent.MemoryMutex);
-protectSharedCache(MemoryMutex);
-protectSharedCache(LibUtils.Concurrent.MemoryMutex);
+protectSharedCache();

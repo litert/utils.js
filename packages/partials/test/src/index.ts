@@ -17,3 +17,5 @@
 export * from './Functions/AutoTick.js';
 export * from './Functions/AutoTickMs.js';
 export * from './Functions/WithEnv.js';
+export * from './Functions/ExpectType.js';
+export * from './Functions/ExpectExactType.js';

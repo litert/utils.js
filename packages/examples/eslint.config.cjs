@@ -3,7 +3,7 @@ const LitertEslintRules = require('@litert/eslint-plugin-rules');
 module.exports = [
     ...LitertEslintRules.configs.typescript,
     {
-        files: ['src/**/*.ts', 'src/**/*.mts'],
+        files: ['src/**/*.ts'],
         languageOptions: {
             parserOptions: {
                 project: './tsconfig.json',

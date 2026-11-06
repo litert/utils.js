@@ -9,10 +9,11 @@
     "ottoia:prepublish": "npm run rebuild",
     "build": "bash ./utils/build.sh",
     "typecheck": "npm run build",
+    "typecheck:specs": "tsc --build packages/partials/* packages/bundle && node packages/type-specs/test-kits/Check.mjs",
     "build-watch": "bash ./utils/build-watch.sh",
     "prepare": "./utils/init.sh",
-    "update-license": "node ./utils/update-license.js packages/bundle packages/partials",
-    "test": "node --enable-source-maps --test --experimental-test-coverage packages/**/*.test.js"
+    "update-license": "node ./utils/update-license.js packages/bundle packages/partials packages/type-specs",
+    "test": "node --enable-source-maps --test --experimental-test-coverage 'packages/**/*.test.js' 'packages/type-specs/test-kits/*.test.mjs'"
   },
   "keywords": [],
   "repository": {

@@ -3,8 +3,6 @@
  */
 
 import * as UtilString from '@litert/utils-string';
-import { parseKeyValue } from '@litert/utils-string/functions/ParseKeyValue';
-import * as LibUtils from '@litert/utils';
 
 const options: UtilString.IParseKeyValueOptions = {
     'assignSign': '=>',
@@ -12,7 +10,7 @@ const options: UtilString.IParseKeyValueOptions = {
     'trimValue': true,
 };
 
-console.log('Package:', UtilString.parseKeyValue(' host => localhost ', options));
-console.log('Subpath:', parseKeyValue(' query => page=2 ', options));
-console.log('Bundle:', LibUtils.String.parseKeyValue(' port => 8080 ', options));
-console.log('Missing separator:', parseKeyValue('not-an-assignment'));
+console.log('Result:', UtilString.parseKeyValue(' host => localhost ', options));
+console.log('Result:', UtilString.parseKeyValue(' query => page=2 ', options));
+console.log('Result:', UtilString.parseKeyValue(' port => 8080 ', options));
+console.log('Missing separator:', UtilString.parseKeyValue('not-an-assignment'));

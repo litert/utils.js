@@ -1,17 +1,16 @@
+import * as UtilAsync from '@litert/utils-async';
 import * as UtilConcurrent from '@litert/concurrent';
-import { ThrottleController } from '@litert/concurrent/class/ThrottleController';
-import * as LibUtils from '@litert/utils';
 
-async function sharePendingRead(controllerCtor: typeof ThrottleController): Promise<void> {
+async function sharePendingRead(): Promise<void> {
 
     let reads = 0;
     const readProfile = async (userId: string): Promise<string> => {
 
         reads++;
-        await LibUtils.Async.sleep(5);
+        await UtilAsync.sleep(5);
         return `Profile for ${userId}`;
     };
-    const controller = new controllerCtor(readProfile, (userId) => userId);
+    const controller = new UtilConcurrent.ThrottleController(readProfile, (userId) => userId);
     const profiles = await Promise.all([
         controller.call('reader-1'),
         controller.call('reader-1'),
@@ -22,9 +21,8 @@ async function sharePendingRead(controllerCtor: typeof ThrottleController): Prom
 
 async function main(): Promise<void> {
 
-    await sharePendingRead(UtilConcurrent.ThrottleController);
-    await sharePendingRead(ThrottleController);
-    await sharePendingRead(LibUtils.Concurrent.ThrottleController);
+    await sharePendingRead();
+
 }
 
 main().catch((error: unknown) => {

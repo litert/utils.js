@@ -3,12 +3,9 @@
  */
 
 import * as UtilString from '@litert/utils-string';
-import { isPascalCase } from '@litert/utils-string/functions/NameCase';
-import * as LibUtils from '@litert/utils';
 
 const proposedName = 'InvoiceReport';
 
-console.log('Package:', UtilString.isPascalCase(proposedName));
-console.log('Subpath:', isPascalCase(proposedName));
-console.log('Bundle:', LibUtils.String.isPascalCase(proposedName));
-console.log('Invalid name:', isPascalCase('invoice_report'));
+console.log('Result:', UtilString.isPascalCase(proposedName));
+
+console.log('Invalid name:', UtilString.isPascalCase('invoice_report'));

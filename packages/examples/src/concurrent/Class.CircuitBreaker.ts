@@ -1,8 +1,6 @@
 import * as UtilConcurrent from '@litert/concurrent';
-import { CircuitBreaker } from '@litert/concurrent/class/CircuitBreaker';
-import * as LibUtils from '@litert/utils';
 
-function isolateFailingService(breakerCtor: typeof CircuitBreaker): void {
+function isolateFailingService(): void {
 
     const options: UtilConcurrent.ICircuitBreakerOptions = {
         'requestCounter': new UtilConcurrent.ErrorRateCircuitBreakerCounter({
@@ -12,7 +10,7 @@ function isolateFailingService(breakerCtor: typeof CircuitBreaker): void {
         'cooldownTimeMs': 1000,
         'warmupThreshold': 1,
     };
-    const breaker = new breakerCtor(options);
+    const breaker = new UtilConcurrent.CircuitBreaker(options);
     breaker.on('error', (error: UtilConcurrent.ICircuitBreakerEvents['error'][0]) => {
 
         console.error(error);
@@ -49,14 +47,12 @@ function isolateFailingService(breakerCtor: typeof CircuitBreaker): void {
     console.log(breaker.call(() => 'Healthy response'));
 }
 
-isolateFailingService(UtilConcurrent.CircuitBreaker);
-isolateFailingService(CircuitBreaker);
-isolateFailingService(LibUtils.Concurrent.CircuitBreaker);
+isolateFailingService();
 
 // Existing configurations can retain the deprecated count-based options.
 // eslint-disable-next-line @typescript-eslint/no-deprecated -- Demonstrate the legacy public export.
 const legacyOptions: UtilConcurrent.ICircuitBreakerOptionsLegacy = { 'breakThreshold': 2 };
-const legacy = new CircuitBreaker(legacyOptions);
+const legacy = new UtilConcurrent.CircuitBreaker(legacyOptions);
 legacy.on('error', (error: unknown) => {
 
     console.error(error);

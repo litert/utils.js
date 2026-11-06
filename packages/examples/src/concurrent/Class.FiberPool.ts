@@ -1,8 +1,7 @@
+import * as UtilAsync from '@litert/utils-async';
 import * as UtilConcurrent from '@litert/concurrent';
-import { FiberPool } from '@litert/concurrent/class/FiberPool';
-import * as LibUtils from '@litert/utils';
 
-async function processJobBatch(poolCtor: typeof FiberPool): Promise<void> {
+async function processJobBatch(): Promise<void> {
 
     const options: UtilConcurrent.IFiberPoolOptions = {
         'maxFibers': 2,
@@ -12,7 +11,7 @@ async function processJobBatch(poolCtor: typeof FiberPool): Promise<void> {
         'defaultWaitTimeout': UtilConcurrent.DEFAULT_WAIT_TIMEOUT,
         'maxWaits': UtilConcurrent.DEFAULT_MAX_WAITS,
     };
-    const pool = new poolCtor(options);
+    const pool = new UtilConcurrent.FiberPool(options);
     pool.on('error', (error: UtilConcurrent.IFiberPoolEvents['error'][0]) => {
 
         console.error(error);
@@ -20,7 +19,7 @@ async function processJobBatch(poolCtor: typeof FiberPool): Promise<void> {
     });
     const processJob: UtilConcurrent.IFiberFunction<number, string> = async (jobId): Promise<string> => {
 
-        await LibUtils.Async.sleep(5);
+        await UtilAsync.sleep(5);
         return `Job ${jobId} completed`;
     };
 
@@ -58,9 +57,8 @@ async function processJobBatch(poolCtor: typeof FiberPool): Promise<void> {
 
 async function main(): Promise<void> {
 
-    await processJobBatch(UtilConcurrent.FiberPool);
-    await processJobBatch(FiberPool);
-    await processJobBatch(LibUtils.Concurrent.FiberPool);
+    await processJobBatch();
+
 }
 
 main().catch((error: unknown) => {

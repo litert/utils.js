@@ -1,8 +1,6 @@
 import * as UtilAsync from '@litert/utils-async';
-import { withAbortSignal } from '@litert/utils-async/functions/WithAbortSignal';
-import * as LibUtils from '@litert/utils';
 
-async function showCancellation(run: typeof withAbortSignal): Promise<void> {
+async function showCancellation(): Promise<void> {
 
     const controller = new AbortController();
     const task = UtilAsync.sleep(10).then(() => 'download complete');
@@ -19,7 +17,7 @@ async function showCancellation(run: typeof withAbortSignal): Promise<void> {
             console.log('Download finished after cancellation:', download);
         },
     };
-    const waiting = run(controller.signal, task, options);
+    const waiting = UtilAsync.withAbortSignal(controller.signal, task, options);
     controller.abort();
 
     try {
@@ -42,9 +40,8 @@ async function showCancellation(run: typeof withAbortSignal): Promise<void> {
 
 async function main(): Promise<void> {
 
-    await showCancellation(UtilAsync.withAbortSignal);
-    await showCancellation(withAbortSignal);
-    await showCancellation(LibUtils.Async.withAbortSignal);
+    await showCancellation();
+
 }
 
 main().catch((error: unknown) => {

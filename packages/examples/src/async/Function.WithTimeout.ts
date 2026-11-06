@@ -1,8 +1,6 @@
 import * as UtilAsync from '@litert/utils-async';
-import { withTimeout } from '@litert/utils-async/functions/WithTimeout';
-import * as LibUtils from '@litert/utils';
 
-async function showDeadline(run: typeof withTimeout): Promise<void> {
+async function showDeadline(): Promise<void> {
 
     const task = UtilAsync.sleep(20).then(() => 'generated report');
     const options: UtilAsync.IWithTimeoutOptions<string> = {
@@ -21,7 +19,7 @@ async function showDeadline(run: typeof withTimeout): Promise<void> {
 
     try {
 
-        await run(1, task, options);
+        await UtilAsync.withTimeout(1, task, options);
     }
     catch (error) {
 
@@ -36,14 +34,13 @@ async function showDeadline(run: typeof withTimeout): Promise<void> {
 
     // A deadline limits waiting; it does not cancel the underlying task.
     await task;
-    console.log('Cached report:', await run(100, Promise.resolve('cached report')));
+    console.log('Cached report:', await UtilAsync.withTimeout(100, Promise.resolve('cached report')));
 }
 
 async function main(): Promise<void> {
 
-    await showDeadline(UtilAsync.withTimeout);
-    await showDeadline(withTimeout);
-    await showDeadline(LibUtils.Async.withTimeout);
+    await showDeadline();
+
 }
 
 main().catch((error: unknown) => {

@@ -8,5 +8,5 @@
     "references": [
         { "path": "../bundle" }
     ],
-    "include": ["src/**/*.ts", "src/**/*.mts"]
+    "include": ["src/**/*.ts"]
 }

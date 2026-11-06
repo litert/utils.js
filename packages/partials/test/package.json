@@ -56,6 +56,18 @@
         "default": "./lib/Functions/AutoTickMs.js"
       }
     },
+    "./functions/ExpectExactType": {
+      "default": {
+        "types": "./lib/Functions/ExpectExactType.d.ts",
+        "default": "./lib/Functions/ExpectExactType.js"
+      }
+    },
+    "./functions/ExpectType": {
+      "default": {
+        "types": "./lib/Functions/ExpectType.d.ts",
+        "default": "./lib/Functions/ExpectType.js"
+      }
+    },
     "./functions/WithEnv": {
       "default": {
         "types": "./lib/Functions/WithEnv.d.ts",

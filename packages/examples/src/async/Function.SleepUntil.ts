@@ -1,6 +1,4 @@
 import * as UtilAsync from '@litert/utils-async';
-import { sleepUntil } from '@litert/utils-async/functions/SleepUntil';
-import * as LibUtils from '@litert/utils';
 
 async function main(): Promise<void> {
 
@@ -14,7 +12,7 @@ async function main(): Promise<void> {
     console.log('Publication window is open.');
 
     // The same deadline is now in the past, so no timer is needed.
-    await sleepUntil(publishAt);
+    await UtilAsync.sleepUntil(publishAt);
     console.log('Elapsed publication deadline requires no further wait.');
 
     const ac = new AbortController();
@@ -26,7 +24,7 @@ async function main(): Promise<void> {
     try {
 
         console.log('Scheduling a follow-up announcement with cancellation.');
-        await LibUtils.Async.sleepUntil(
+        await UtilAsync.sleepUntil(
             Date.now() + CANCELLED_PUBLISH_DELAY_MS,
             ac.signal
         );

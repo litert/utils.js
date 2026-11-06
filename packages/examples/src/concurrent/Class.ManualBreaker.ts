@@ -1,10 +1,8 @@
 import * as UtilConcurrent from '@litert/concurrent';
-import { ManualBreaker } from '@litert/concurrent/class/ManualBreaker';
-import * as LibUtils from '@litert/utils';
 
-function pauseMaintenance(breakerCtor: typeof ManualBreaker): void {
+function pauseMaintenance(): void {
 
-    const controller = new breakerCtor();
+    const controller = new UtilConcurrent.ManualBreaker();
     controller.on('error', (error: UtilConcurrent.IManualBreakerEvents['error'][0]) => {
 
         console.error(error);
@@ -33,6 +31,4 @@ function pauseMaintenance(breakerCtor: typeof ManualBreaker): void {
     console.log(breaker.wrap(readStatus)());
 }
 
-pauseMaintenance(UtilConcurrent.ManualBreaker);
-pauseMaintenance(ManualBreaker);
-pauseMaintenance(LibUtils.Concurrent.ManualBreaker);
+pauseMaintenance();

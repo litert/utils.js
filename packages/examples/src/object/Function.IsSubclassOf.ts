@@ -3,8 +3,6 @@
  */
 
 import * as UtilObject from '@litert/utils-object';
-import { isSubclassOf } from '@litert/utils-object/functions/IsSubclassOf';
-import * as LibUtils from '@litert/utils';
 
 class Report {
 
@@ -16,8 +14,7 @@ class CsvReport extends Report {
     public delimiter = ',';
 }
 
-console.log('Package:', UtilObject.isSubclassOf(CsvReport, Report));
-console.log('Subpath:', isSubclassOf(CsvReport, Report));
-console.log('Bundle:', LibUtils.Object.isSubclassOf(CsvReport, Report));
-console.log('Reverse inheritance:', isSubclassOf(Report, CsvReport));
-console.log('Same class:', isSubclassOf(Report, Report));
+console.log('Result:', UtilObject.isSubclassOf(CsvReport, Report));
+
+console.log('Reverse inheritance:', UtilObject.isSubclassOf(Report, CsvReport));
+console.log('Same class:', UtilObject.isSubclassOf(Report, Report));

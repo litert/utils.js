@@ -1,0 +1,18 @@
+{
+  "name": "@litert/utils-type-specs-lib-network",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Compile-only public type contracts for @litert/utils-network.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@litert/utils-network": "-",
+    "@litert/utils-test": "-"
+  },
+  "devDependencies": {},
+  "peerDependencies": {},
+  "ottoia:alias": "type-specs.lib-network"
+}
