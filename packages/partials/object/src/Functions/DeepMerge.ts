@@ -22,21 +22,21 @@ import { getPropertyNames } from './GetPropertyNames.js';
 /**
  * @no_doc
  */
-export type IMergeArray<T1 extends any[], T2 extends any[]> = T1[0] extends IObject ?
-    T2[0] extends IObject ?
-        Array<IMergeObject<T1[0], T2[0]>> :
-        T2 :
-    T2;
+export type IMergeArray<T1 extends any[], T2 extends any[]> = T1[number] extends object ?
+    T2[number] extends object ?
+        Array<IMergeObject<T1[number], T2[number]>> :
+        Array<T1[number] | T2[number]> :
+    Array<T1[number] | T2[number]>;
 
-export type IMergeObject<T1 extends IObject, T2 extends IObject> = {
+export type IMergeObject<T1 extends object, T2 extends object> = {
     [K in (keyof T1 | keyof T2)]: K extends keyof T2 ?
         K extends keyof T1 ?
             T1[K] extends any[] ?
                 T2[K] extends any[] ?
                     IMergeArray<T1[K], T2[K]> :
                     T2[K] :
-                T1[K] extends IObject ?
-                    T2[K] extends IObject ?
+                T1[K] extends object ?
+                    T2[K] extends object ?
                         IMergeObject<T1[K], T2[K]> :
                         T2[K] :
                     T2[K] :

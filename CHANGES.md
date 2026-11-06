@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix(pkg:object): corrected deep merge inferring types
 - feat(pkg:array): added API `Array.intersection`.
 - feat(pkg:array): added API `Array.union`.
 - feat(pkg:array): added API `Array.diff`.
