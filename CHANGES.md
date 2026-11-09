@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- refactor(pkg:concurrent): renamed the pending-call deduplication class to
+  `SingleFlightController`; retained `ThrottleController` as a deprecated
+  compatibility subclass with its existing import paths.
+
 - fix(pkg:object): corrected deep merge inferring types
 - refactor(examples): simplified usage examples.
 - test: added type-specs for all public APIs

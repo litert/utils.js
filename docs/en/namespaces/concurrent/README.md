@@ -5,7 +5,7 @@
 > **Source:** [packages/partials/concurrent/src/](https://github.com/litert/utils.js/blob/master/packages/partials/concurrent/src/)
 
 The `Concurrent` namespace provides utilities for managing concurrent operations,
-including throttling, debouncing, rate limiting, circuit breaking, mutexes, and
+including single-flight call sharing, debouncing, rate limiting, circuit breaking, mutexes, and
 fiber pools.
 
 ## Install
@@ -73,7 +73,8 @@ Class-specific option and event interfaces are documented on each class's page.
 | Class | Description |
 | --- | --- |
 | [`ConcurrentRunner`](./classes/ConcurrentRunner.md) | Limits concurrent asynchronous tasks; each completed task allows the next waiting task to start without waiting for a whole batch |
-| [`ThrottleController<T>`](./classes/ThrottleController.md) | Throttles concurrent async function calls — deduplicates in-flight calls by ID |
+| [`SingleFlightController<T>`](./classes/SingleFlightController.md) | Shares an in-flight async execution among calls with the same ID |
+| [~~`ThrottleController<T>`~~](./classes/ThrottleController.md) (Deprecated) | Deprecated compatibility subclass of `SingleFlightController` |
 | [`DebounceController`](./classes/DebounceController.md) | Debounces a function call with optional max-delay cap |
 | [`BatchBuffer<T>`](./classes/BatchBuffer.md) | Buffers items and delivers them in batches on timer or capacity |
 

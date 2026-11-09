@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+export * from './Classes/SingleFlightController.js';
 export * from './Classes/ThrottleController.js';
 export * from './Classes/BatchBuffer.js';
 export * from './Classes/DebounceController.js';

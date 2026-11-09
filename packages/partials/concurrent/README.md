@@ -102,16 +102,21 @@ controller.schedule();
 
 After 1000ms, the function will be called only once.
 
-### ThrottleController
+Set `maxDelayMs` to bound how long a pending cycle can be postponed. When
+`maxDelayMs` equals `delayMs`, continuous scheduling produces trailing-edge
+throttling. See the [DebounceController reference](https://litert.org/projects/utils.js/en/api/namespaces/concurrent/classes/DebounceController.html).
 
-The `ThrottleController` class can be used to throttle an asynchronous function calls, to ensure
-that a function is called at most once in a specified period of time.
+### SingleFlightController
+
+The `SingleFlightController` class shares an in-flight asynchronous execution
+among calls with the same ID. Once the execution settles, the next call starts a
+new one. Pass `null` as the ID maker to share one execution across all arguments.
 
 ```ts
 import NodeTimers from 'node:timers/promises';
-import { ThrottleController } from '@litert/concurrent';
+import { SingleFlightController } from '@litert/concurrent';
 
-const controller = new ThrottleController(
+const controller = new SingleFlightController(
     async (ms: number, v: string): Promise<string> => {
         await NodeTimers.setTimeout(ms);
         return v;
@@ -127,6 +132,9 @@ console.log(await Promise.all([
 ```
 
 After 2000ms, the console will print ['A', 'A', 'A'].
+
+`ThrottleController` remains available as a deprecated compatibility subclass.
+See the [SingleFlightController reference](https://litert.org/projects/utils.js/en/api/namespaces/concurrent/classes/SingleFlightController.html).
 
 ### ManualBreaker
 

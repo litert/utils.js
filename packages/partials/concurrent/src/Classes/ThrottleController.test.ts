@@ -3,8 +3,23 @@ import * as NodeTest from 'node:test';
 import * as NodeAssert from 'node:assert';
 import { sleep } from '@litert/utils-async';
 import { ThrottleController } from './ThrottleController.js';
+import { SingleFlightController } from './SingleFlightController.js';
 
 NodeTest.describe('Module Concurrent - Class ThrottleController', async () => {
+
+    await NodeTest.it('B-M-00006: Deprecated constructor remains a named subclass of SingleFlightController', async () => {
+
+        const callback = async (input: number): Promise<number> => input * 2;
+        const controller = new ThrottleController(callback, null);
+        const wrapped = ThrottleController.wrap(callback, null);
+
+        NodeAssert.strictEqual(ThrottleController.name, 'ThrottleController');
+        NodeAssert.notStrictEqual(ThrottleController, SingleFlightController);
+        NodeAssert.ok(controller instanceof ThrottleController);
+        NodeAssert.ok(controller instanceof SingleFlightController);
+        NodeAssert.strictEqual(await controller.call(2), 4);
+        NodeAssert.strictEqual(await wrapped(3), 6);
+    });
 
     // ─── Black-Box: Main Flow ────────────────────────────
 

@@ -116,6 +116,12 @@
         "default": "./lib/Classes/MemoryMutex.js"
       }
     },
+    "./class/SingleFlightController": {
+      "default": {
+        "types": "./lib/Classes/SingleFlightController.d.ts",
+        "default": "./lib/Classes/SingleFlightController.js"
+      }
+    },
     "./class/SlideWindowCounter": {
       "default": {
         "types": "./lib/Classes/SlideWindowCounter.d.ts",

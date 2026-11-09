@@ -9,6 +9,12 @@ Wraps a zero-argument function and ensures it is called only once after a quiet
 period (`delayMs`) with no new `schedule()` calls. An optional `maxDelayMs` cap
 forces the call even if new schedules keep arriving.
 
+The maximum delay is measured from the first schedule in a pending cycle.
+When `delayMs` equals `maxDelayMs`, the controller provides trailing-edge
+throttling: the function runs at the end of each scheduled interval during
+continuous calls. With a larger maximum, calls can also run after a shorter
+quiet period, so the behavior remains debouncing with a maximum wait.
+
 ---
 
 ## Constructor
@@ -137,7 +143,7 @@ interface IDebounceOptions {
 | --- | --- | --- |
 | `function` | `() => void` | The function to debounce |
 | `delayMs` | `number` | Milliseconds to wait after the last `schedule()` call |
-| `maxDelayMs` | `number?` | Hard deadline — triggers immediately if elapsed exceeds this; default `Number.MAX_SAFE_INTEGER` |
+| `maxDelayMs` | `number?` | Maximum scheduled wait from the first call in a pending cycle; default `Number.MAX_SAFE_INTEGER` |
 
 ---
 

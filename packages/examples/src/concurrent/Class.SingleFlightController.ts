@@ -10,7 +10,7 @@ async function sharePendingRead(): Promise<void> {
         await UtilAsync.sleep(5);
         return `Profile for ${userId}`;
     };
-    const controller = new UtilConcurrent.ThrottleController(readProfile, (userId) => userId);
+    const controller = new UtilConcurrent.SingleFlightController(readProfile, (userId) => userId);
     const profiles = await Promise.all([
         controller.call('reader-1'),
         controller.call('reader-1'),
