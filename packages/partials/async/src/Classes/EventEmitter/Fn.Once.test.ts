@@ -1,6 +1,7 @@
 /* eslint-disable */
 import * as NodeTest from 'node:test';
 import * as NodeAssert from 'node:assert';
+import * as NodeEvents from 'node:events';
 import {
     E_ABORTED,
     EventEmitter,
@@ -257,6 +258,31 @@ NodeTest.describe('Module Async - EventEmitter once', () => {
             NodeAssert.strictEqual(error.origin, reason);
             return true;
         });
+        NodeAssert.strictEqual(emitter.listenerCount('ready'), 0);
+        NodeAssert.strictEqual(emitter.listenerCount('error'), 0);
+    });
+
+    NodeTest.it('B-M-00010: External once resolves with the emitted argument list', async () => {
+
+        const emitter = new EventEmitter<ITestEvents>();
+        const wait = NodeEvents.once(emitter, 'ready');
+
+        emitter.emit('ready', 7, 'value');
+
+        NodeAssert.deepStrictEqual(await wait, [7, 'value']);
+        NodeAssert.strictEqual(emitter.listenerCount('ready'), 0);
+        NodeAssert.strictEqual(emitter.listenerCount('error'), 0);
+    });
+
+    NodeTest.it('B-M-00011: External once rejects on error and cleans both listeners', async () => {
+
+        const emitter = new EventEmitter<ITestEvents>();
+        const failure = new Error('failed');
+        const wait = NodeEvents.once(emitter, 'ready');
+
+        emitter.emit('error', failure);
+
+        await NodeAssert.rejects(wait, error => error === failure);
         NodeAssert.strictEqual(emitter.listenerCount('ready'), 0);
         NodeAssert.strictEqual(emitter.listenerCount('error'), 0);
     });

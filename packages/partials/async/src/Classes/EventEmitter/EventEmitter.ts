@@ -261,6 +261,17 @@ export class EventEmitter<T extends Record<keyof T, unknown[]> = tL.IEventMap>
         return this._store.getListenerList(eventName).map(w => w.plainListener);
     }
 
+    /**
+     * Compatibility placeholder for structural emitter consumers.
+     *
+     * @deprecated This method is not implemented and always throws.
+     */
+    public rawListeners<TEv extends tL.IEventNames<T>>(eventName: TEv): never {
+
+        void eventName;
+        throw new Error('Not implemented');
+    }
+
     public listenerCount<TEv extends tL.IEventNames<T>>(
         eventName: TEv,
         listener?: tL.IEventListener<tL.IEventArgs<T, TEv>>,

@@ -235,5 +235,14 @@ for (const mode of ['direct', 'subclass'] as const) {
             NodeAssert.equal(emitter.emit('ready'), true);
             NodeAssert.deepEqual(calls, ['sentinel', 'ordinary']);
         });
+
+        NodeTest.it('B-F-00006: rawListeners remains an explicit compatibility placeholder', () => {
+
+            const emitter = createEmitter();
+            NodeAssert.throws(
+                () => emitter.rawListeners('ready'),
+                { 'name': 'Error', 'message': 'Not implemented' }
+            );
+        });
     });
 }

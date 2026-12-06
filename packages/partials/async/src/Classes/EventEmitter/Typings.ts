@@ -226,6 +226,13 @@ export interface IEventEmitter<T extends Record<keyof T, unknown[]> = IEventMap>
     ): Array<IEventListener<IEventArgs<T, TEv>>>;
 
     /**
+     * Compatibility placeholder for structural emitter consumers.
+     *
+     * @deprecated This method is not implemented and always throws.
+     */
+    rawListeners<TEv extends IEventNames<T>>(eventName: TEv): never;
+
+    /**
      * Counts the listeners registered for an event.
      *
      * @param eventName The event to inspect.

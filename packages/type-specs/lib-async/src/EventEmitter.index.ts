@@ -15,6 +15,7 @@
  */
 
 import * as Lib from '@litert/utils-async';
+import * as NodeEvents from 'node:events';
 import { expectExactType } from '@litert/utils-test/functions/ExpectExactType';
 
 const symbolEvent: unique symbol = Symbol('custom');
@@ -109,12 +110,16 @@ export function caseBM00001(): void {
     const count = emitter.listenerCount('ready', readyListener);
     const names = emitter.eventNames();
     const maximum = emitter.getMaxListeners();
+    const nodeWait: Promise<unknown[]> = NodeEvents.once(emitter, 'ready');
+    const rawListeners = emitter.rawListeners('ready');
 
     expectExactType<boolean, typeof emitted>();
     expectExactType<Array<Lib.IEventListener<IEvents['ready']>>, typeof originalListeners>();
     expectExactType<number, typeof count>();
     expectExactType<Array<Lib.IEventNames<IEvents>>, typeof names>();
     expectExactType<number, typeof maximum>();
+    expectExactType<Promise<unknown[]>, typeof nodeWait>();
+    expectExactType<never, typeof rawListeners>();
 
 }
 
@@ -270,7 +275,7 @@ export function caseBF00001(): void {
 }
 
 /**
- * B-F-00002: Removed raw-listener APIs and capture options stay absent.
+ * B-F-00002: The compatibility placeholder is present and capture options stay absent.
  *
  * @covers @litert/utils-async#EventEmitter
  */
@@ -278,13 +283,8 @@ export function caseBF00002(): void {
 
     const emitter = new Lib.EventEmitter<IEvents>();
     const derived = new DerivedEmitter();
-    /** rawListeners was removed from EventEmitter. */
-    // @ts-expect-error rawListeners was removed from EventEmitter.
-    emitter.rawListeners('ready');
-
-    /** rawListeners was removed from subclasses too. */
-    // @ts-expect-error rawListeners was removed from subclasses too.
-    derived.rawListeners('ready');
+    expectExactType<never, ReturnType<typeof emitter.rawListeners>>();
+    expectExactType<never, ReturnType<typeof derived.rawListeners>>();
 
     /** Constructor captureRejections options were removed. */
     // @ts-expect-error Constructor captureRejections options were removed.
