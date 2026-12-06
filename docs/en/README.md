@@ -11,8 +11,8 @@
 | Namespace | Package | Description |
 | --- | --- | --- |
 | [`Array`](./namespaces/array/README.md) | `@litert/utils-array` | Array utility functions: deduplication, chunking, and dictionary transformation. |
-| [`Async`](./namespaces/async/README.md) | `@litert/utils-async` | Asynchronous utilities: sleep, timeout, abort-signal binding, auto-retry, and promise/fiber management. |
-| [`Concurrent`](./namespaces/concurrent/README.md) | `@litert/concurrent` | Concurrency primitives: rate limiters, circuit breakers, debounce/throttle controllers, mutexes, and fiber pools. |
+| [`Async`](./namespaces/async/README.md) | `@litert/utils-async` | Asynchronous utilities: sleep, timeout, abort-signal binding, auto-retry, and promise management. |
+| [`Concurrent`](./namespaces/concurrent/README.md) | `@litert/concurrent` | Concurrency primitives: rate limiters, circuit breakers, debounce/throttle controllers, and mutexes. |
 | [`flow-control`](./namespaces/flow-control/README.md) | `@litert/utils-flow-control` | Flow-control helpers: expression-style try-catch and conditional value selection. |
 | [`Network`](./namespaces/network/README.md) | `@litert/utils-network` | Network validation and parsing: IPv4, IPv6, and MAC address utilities. |
 | [`Number`](./namespaces/number/README.md) | `@litert/utils-number` | Number utilities: unit conversion and random number generation. |

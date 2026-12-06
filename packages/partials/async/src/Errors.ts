@@ -76,6 +76,8 @@ export class E_ABORTED extends UtilityError<IAsyncErrorContext> {
 
 /**
  * The error thrown when trying to resume a fiber that has already exited.
+ *
+ * @deprecated Only used by the deprecated FiberController class.
  */
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export class E_FIBER_EXITED extends UtilityError<IAsyncErrorContext> {

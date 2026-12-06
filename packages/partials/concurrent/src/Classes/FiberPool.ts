@@ -20,6 +20,8 @@ import { E_TIMEOUT } from '@litert/utils-async/errors';
 
 /**
  * The options for the fiber pool.
+ *
+ * @deprecated Only used by the deprecated FiberPool class.
  */
 export interface IFiberPoolOptions {
 
@@ -69,21 +71,42 @@ export interface IFiberPoolOptions {
     maxWaits?: number;
 }
 
+/**
+ * @deprecated Only used by the deprecated FiberPool class.
+ */
 export interface IFiberPoolEvents {
 
     'error': [error: unknown];
 }
 
+/**
+ * @deprecated Only used by the deprecated FiberPool class.
+ */
 export const DEFAULT_MIN_IDLE_FIBERS = 1;
 
+/**
+ * @deprecated Only used by the deprecated FiberPool class.
+ */
 export const DEFAULT_MAX_IDLE_FIBERS = 1;
 
+/**
+ * @deprecated Only used by the deprecated FiberPool class.
+ */
 export const DEFAULT_IDLE_TIMEOUT = 10000;
 
+/**
+ * @deprecated Only used by the deprecated FiberPool class.
+ */
 export const DEFAULT_WAIT_TIMEOUT = 10000;
 
+/**
+ * @deprecated Only used by the deprecated FiberPool class.
+ */
 export const DEFAULT_MAX_WAITS = 10;
 
+/**
+ * @deprecated Only used by the deprecated FiberPool class.
+ */
 export type IFiberFunction<TData, TResult> = (data: TData) => Promise<TResult>;
 
 interface IFiberData {
@@ -97,6 +120,9 @@ interface IFiberData {
     'error'?: unknown;
 }
 
+/**
+ * @deprecated Only used by the deprecated FiberPool class.
+ */
 export interface IRunOptions<TData, TResult> {
 
     /**
@@ -119,6 +145,8 @@ export interface IRunOptions<TData, TResult> {
 
 /**
  * The class for managing a pool of fibers.
+ *
+ * @deprecated Use ConcurrentRunner instead.
  *
  * @event `error` Emitted when an error occurs, this event MUST be always listened on.
  */

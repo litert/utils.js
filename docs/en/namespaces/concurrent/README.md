@@ -5,8 +5,7 @@
 > **Source:** [packages/partials/concurrent/src/](https://github.com/litert/utils.js/blob/master/packages/partials/concurrent/src/)
 
 The `Concurrent` namespace provides utilities for managing concurrent operations,
-including single-flight call sharing, debouncing, rate limiting, circuit breaking, mutexes, and
-fiber pools.
+including single-flight call sharing, debouncing, rate limiting, circuit breaking, and mutexes.
 
 ## Install
 
@@ -102,7 +101,6 @@ for an illustration.
 | Class | Description |
 | --- | --- |
 | [`MemoryMutex`](./classes/MemoryMutex.md) | In-memory mutex with optional reentrant support |
-| [`FiberPool`](./classes/FiberPool.md) | Pool of `FiberController` workers for concurrent task execution |
 
 ### Circuit Breakers
 

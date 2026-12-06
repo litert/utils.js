@@ -24,6 +24,8 @@ import * as Errors from '../Errors.js';
  * by the controller.
  * Besides, it provides a `sleep` method to pause the fiber execution and wait for
  * the controller to resume it.
+ *
+ * @deprecated Only used by the deprecated FiberController class.
  */
 export interface IFiberContext<T = DTypes.IDict> {
 
@@ -57,6 +59,8 @@ export interface IFiberContext<T = DTypes.IDict> {
 
 /**
  * The function signature of the fiber execution.
+ *
+ * @deprecated Only used by the deprecated FiberController class.
  */
 export type IFiberExecution<T = DTypes.IDict> = (ctx: IFiberContext<T>) => Promise<void>;
 
@@ -68,6 +72,8 @@ enum EState {
 
 /**
  * The options for creating a fiber controller.
+ *
+ * @deprecated Only used by the deprecated FiberController class.
  */
 export type IFiberOptions<T> = T extends null ? {
     /**
@@ -92,6 +98,8 @@ export type IFiberOptions<T> = T extends null ? {
  *
  * User can control the fiber execution by aborting it, hibernating it, or resuming it, and
  * of course, waiting for it to finish.
+ *
+ * @deprecated
  */
 export class FiberController<T = null> {
 

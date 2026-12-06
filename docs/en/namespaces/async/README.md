@@ -38,7 +38,6 @@ LibAsync.autoRetry(...);
 |------|-------------|
 | [`AbortTimeoutController`](./classes/AbortTimeoutController.md) | An `AbortController` that automatically fires after a configurable timeout. |
 | [`PromiseController<T>`](./classes/PromiseController.md) | Decouples a Promise's `resolve`/`reject` functions from the promise itself. |
-| [`FiberController<T>`](./classes/FiberController.md) | Controls an async fiber lifecycle: run, sleep, resume, and abort. |
 | [`BackgroundRunner`](./classes/BackgroundRunner.md) | Runs async callbacks in the background without blocking the calling fiber. |
 | [`EventEmitter<T>`](./classes/EventEmitter.md) | Publishes typed events synchronously, with ordered callbacks and one-time subscriptions. |
 
@@ -63,7 +62,6 @@ LibAsync.autoRetry(...);
 |------|-------------|
 | [`E_TIMEOUT`](./Errors.md#e_timeout) | Thrown when an async operation exceeds the configured timeout. |
 | [`E_ABORTED`](./Errors.md#e_aborted) | Thrown when an async operation is aborted via an `AbortSignal`. |
-| [`E_FIBER_EXITED`](./Errors.md#e_fiber_exited) | Thrown when attempting to interact with a fiber that has already exited. |
 | [`E_INVALID_EVENT_LISTENER`](./Errors.md#e_invalid_event_listener) | A registration or removal callback is not a function. |
 | [`E_INVALID_MAX_LISTENERS`](./Errors.md#e_invalid_max_listeners) | A listener limit is invalid. |
 | [`E_INVALID_EVENT_OPTIONS`](./Errors.md#e_invalid_event_options) | An event name or wait option is invalid. |

@@ -21,6 +21,8 @@
   timestamp, with optional cancellation and support for long waits.
 - feat(pkg:string): added `isUpperKebabCase` and `isLowerKebabCase` to validate
   uppercase and lowercase kebab case strings.
+- deprecate(pkg:concurrent): marked `FiberPool` as deprecated.
+- deprecate(pkg:async): marked `FiberController` as deprecated.
 
 ## v2.4.0
 

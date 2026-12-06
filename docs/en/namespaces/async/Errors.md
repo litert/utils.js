@@ -9,7 +9,7 @@ All error classes in this module extend [`UtilityError`](../ts-types/Errors.md) 
 ## Import
 
 ```ts
-import { E_TIMEOUT, E_ABORTED, E_FIBER_EXITED } from '@litert/utils-async';
+import { E_TIMEOUT, E_ABORTED } from '@litert/utils-async';
 ```
 
 ---
@@ -88,38 +88,6 @@ try {
 } catch (e) {
     if (e instanceof E_ABORTED) {
         console.log('Sleep was aborted');
-    }
-}
-```
-
----
-
-## `E_FIBER_EXITED`
-
-Thrown when attempting to resume or interact with a fiber (`FiberController`) that has already finished execution. Extends `UtilityError<IAsyncErrorContext>`.
-
-```ts
-class E_FIBER_EXITED extends UtilityError<IAsyncErrorContext> {
-    readonly name: 'fiber_exited';
-    readonly message: 'Fiber has already exited.';
-
-    constructor(context?: IAsyncErrorContext, origin?: unknown);
-}
-```
-
-### Usage
-
-```ts
-import { FiberController, E_FIBER_EXITED } from '@litert/utils-async';
-
-const fiber = new FiberController({ main: async (ctx) => { /* ... */ } });
-await fiber.waitForExit();
-
-try {
-    fiber.resume(); // Fiber already exited
-} catch (e) {
-    if (e instanceof E_FIBER_EXITED) {
-        console.error('Cannot resume: fiber has already exited');
     }
 }
 ```
