@@ -2,6 +2,7 @@
 
 ## v2.5.0
 
+- chore: updated dev-dependencies.
 - refactor(pkg:concurrent): renamed the pending-call deduplication class to
   `SingleFlightController`; retained `ThrottleController` as a deprecated
   compatibility subclass with its existing import paths.

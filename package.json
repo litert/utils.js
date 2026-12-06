@@ -27,11 +27,11 @@
   "license": "Apache-2.0",
   "description": "",
   "devDependencies": {
-    "@commitlint/cli": "^21.2.3",
-    "@commitlint/config-conventional": "^21.2.3",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@litert/eslint-plugin-rules": "^0.4.3",
     "@litert/ottoia": "^0.4.5",
-    "@types/node": "^26.6.3",
+    "@types/node": "^26.6.11",
     "eslint": "^10.14.0",
     "husky": "^9.1.7",
     "typescript": "^6.0.3"
