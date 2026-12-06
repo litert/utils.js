@@ -296,6 +296,5 @@ independent `options.signal` rejects it with `E_ABORTED`. Already-aborted source
 signals do not replay their abort event; only an already-aborted cancellation
 signal rejects immediately.
 
-See the complete runnable examples in
-[Function.Once.ts](../../../../../packages/examples/src/async/Function.Once.ts)
-and its [ES module counterpart](../../../../../packages/examples/src/async/Function.Once.mts).
+See the complete runnable example in
+[Function.Once.ts](../../../../../packages/examples/src/async/Function.Once.ts).

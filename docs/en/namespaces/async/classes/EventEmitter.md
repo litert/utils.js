@@ -530,6 +530,5 @@ importer.run([' Alice ', ' Bob ']);
 // Completed: 2
 ```
 
-See the complete runnable examples in
-[Class.EventEmitter.ts](../../../../../packages/examples/src/async/Class.EventEmitter.ts)
-and its [ES module counterpart](../../../../../packages/examples/src/async/Class.EventEmitter.mts).
+See the complete runnable example in
+[Class.EventEmitter.ts](../../../../../packages/examples/src/async/Class.EventEmitter.ts).

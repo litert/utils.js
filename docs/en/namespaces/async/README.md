@@ -98,9 +98,8 @@ cancellation and Web event sources.
 
 Complete runnable examples are available in
 [Class.EventEmitter.ts](../../../../packages/examples/src/async/Class.EventEmitter.ts)
-and [Function.Once.ts](../../../../packages/examples/src/async/Function.Once.ts),
-with matching `.mts` files alongside them. Run both formats from the repository
-root:
+and [Function.Once.ts](../../../../packages/examples/src/async/Function.Once.ts).
+Run them from the repository root:
 
 ```bash
 npm run example:async --prefix packages/examples
